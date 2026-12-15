@@ -336,4 +336,348 @@
           <div data-i18n="kpiToFollowup" class="text-xs text-slate-400">À relancer</div>
           <div id="kpi-followups" class="text-2xl font-extrabold text-white mt-1 tabular-nums">3</div>
         </div>
-        <div class="bg-surface border bor
+        <div class="bg-surface border border-white/10 rounded-2xl p-4">
+          <div data-i18n="kpiPendingDeposit" class="text-xs text-slate-400">Acomptes en attente</div>
+          <div class="text-2xl font-extrabold text-amber-300 mt-1 tabular-nums">450 $</div>
+        </div>
+        <div class="bg-surface border border-white/10 rounded-2xl p-4">
+          <div data-i18n="kpiCollected" class="text-xs text-slate-400">Encaissé</div>
+          <div class="text-2xl font-extrabold text-white mt-1 tabular-nums">1 850 $</div>
+        </div>
+        <div class="bg-surface border border-white/10 rounded-2xl p-4">
+          <div data-i18n="kpiNetMargin" class="text-xs text-slate-400">Marge nette</div>
+          <div class="text-2xl font-extrabold brand-gradient-text mt-1 tabular-nums">+1 120 $</div>
+        </div>
+      </div>
+
+      <!-- Liste des dossiers à relancer -->
+      <div id="dossier-list" class="space-y-3">
+        <div class="bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white text-sm">Claire Moreau</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-medium">WhatsApp</span>
+              <span class="text-xs font-semibold text-slate-300 tabular-nums">600 $</span>
+            </div>
+            <p data-i18n="item1Meta" class="text-xs text-slate-400">Accompagnement 4 semaines • Envoi prévu aujourd'hui à 10:00</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="markDone(this)" data-i18n="sendWa" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer">
+              Envoyer WhatsApp
+            </button>
+            <button onclick="markDone(this)" data-i18n="stopAction" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">
+              Stop
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white text-sm">Marc Dossou</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-medium">E-mail</span>
+              <span class="text-xs font-semibold text-slate-300 tabular-nums">1 200 $</span>
+            </div>
+            <p data-i18n="item2Meta" class="text-xs text-slate-400">Lot 25 unités • Décalé à 08:30 (hors horaire nocturne)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="markDone(this)" data-i18n="sendEmail" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer">
+              Envoyer E-mail
+            </button>
+            <button onclick="markDone(this)" data-i18n="stopAction" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">
+              Stop
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Modale Ajout Rapide (+ Nouveau dossier) -->
+  <div id="quick-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-white/15 rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 data-i18n="modalTitle" class="font-bold text-white text-base">Nouveau dossier rapide</h2>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-sm cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="addDossier(event)" class="space-y-3">
+        <div>
+          <label data-i18n="contactNameLabel" class="block text-xs text-slate-300 mb-1">Nom du contact</label>
+          <input id="m-name" type="text" required placeholder="Ex. Nadia Laurent" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="channelLabel" class="block text-xs text-slate-300 mb-1">Canal</label>
+            <select id="m-channel" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="E-mail">E-mail</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="amountLabel" class="block text-xs text-slate-300 mb-1">Montant ($)</label>
+            <input id="m-amount" type="number" required value="350" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+          </div>
+        </div>
+        <button type="submit" data-i18n="modalSubmit" class="w-full py-2.5 rounded-xl text-sm font-semibold text-white brand-gradient cursor-pointer">
+          Ajouter &amp; programmer la relance
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let currentLocale = 'fr';
+    let currentAuthMode = 'login';
+
+    const I18N = {
+      fr: {
+        previewBanner: "Aperçu interactif DealPulse",
+        tabLanding: "1. Accueil (avant compte)",
+        tabAuth: "2. Connexion / Inscription",
+        tabApp: "3. Espace DealPulse",
+        navProfiles: "Profils",
+        navPricing: "Tarifs (USD / EUR)",
+        login: "Connexion",
+        signup: "Créer mon compte",
+        heroBadge: "E-mail & WhatsApp • Horaires d'ouverture respectés • USD & EUR",
+        heroTitleBefore: "Transformez vos prospects en acomptes et suivez votre",
+        heroTitleHighlight: "marge nette",
+        heroSubtitle: "Un seul espace fluide pour gérer vos prospects, sécuriser vos acomptes ou rendez-vous, envoyer vos relances E-mail et WhatsApp dans vos heures d'ouverture et piloter votre rentabilité réelle.",
+        heroCtaPrimary: "Créer mon compte gratuitement",
+        heroCtaSecondary: "Explorer l'espace DealPulse",
+        prof1Tag: "Prestataires & Coachs",
+        prof1Title: "Prise de contact, acomptes & séances",
+        prof1Desc: "Relancez vos prospects, encaissez l'acompte de réservation et planifiez vos rappels avant et après rendez-vous.",
+        prof2Tag: "Freelances & Agences",
+        prof2Title: "Devis, acomptes & marge par mission",
+        prof2Desc: "Suivez l'avancement de chaque projet, les paiements reçus et votre marge nette une fois les charges déduites.",
+        prof3Tag: "Grossistes & Revendeurs",
+        prof3Title: "Lots, soldes & rappels de réassort",
+        prof3Desc: "Pilotez les commandes de lots, les acomptes/soldes, les coûts directs et les relances de réapprovisionnement.",
+        perMonth: "/ mois",
+        planStarterDesc: "Idéal pour démarrer le suivi prospects, acomptes et relances E-mail & WhatsApp.",
+        upsellBadge: "-5 % au renouvellement depuis Starter",
+        planProDesc: "Volumes élargis, rappels automatisés complets et pilotage détaillé des marges.",
+        planBusinessDesc: "Pour les opérations intensives, multi-lots et suivi consolidé de la trésorerie.",
+        backHome: "← Accueil",
+        companyLabel: "Nom de l'entreprise",
+        emailLabel: "Adresse e-mail",
+        passwordLabel: "Mot de passe",
+        authSubtitleLogin: "Connectez-vous à votre espace",
+        authSubtitleSignup: "Créez votre compte DealPulse",
+        authSubmitLogin: "Se connecter",
+        authSubmitSignup: "Créer mon compte",
+        logout: "Déconnexion",
+        sendWindowLabel: "Fenêtre d'envoi",
+        activeStatus: "Actif",
+        newDossier: "+ Nouveau dossier",
+        prospectsTitle: "Prospects & Relances",
+        navDeposits: "RDV & Acomptes",
+        navMargins: "Caisse & Marges",
+        navMessaging: "Messagerie (E-mail & WA)",
+        navCatalog: "Catalogue & Offres",
+        renewalNotice: "Renouvellement dans 4 j.",
+        upsellCopy: "Passez sur Pro avec -5 % sur le 1er mois.",
+        scheduleSubtitle: "Les relances programmées hors plage (08:30 – 19:00) sont automatiquement ajustées à l'ouverture.",
+        kpiToFollowup: "À relancer",
+        kpiPendingDeposit: "Acomptes en attente",
+        kpiCollected: "Encaissé",
+        kpiNetMargin: "Marge nette",
+        item1Meta: "Accompagnement 4 semaines • Envoi prévu aujourd'hui à 10:00",
+        item2Meta: "Lot 25 unités • Décalé à 08:30 (hors horaire nocturne)",
+        sendWa: "Envoyer WhatsApp",
+        sendEmail: "Envoyer E-mail",
+        stopAction: "Stop",
+        modalTitle: "Nouveau dossier rapide",
+        contactNameLabel: "Nom du contact",
+        channelLabel: "Canal",
+        amountLabel: "Montant ($)",
+        modalSubmit: "Ajouter & programmer la relance",
+        newDossierMeta: "Nouveau dossier • Relance calée sur la fenêtre active"
+      },
+      en: {
+        previewBanner: "DealPulse Interactive Preview",
+        tabLanding: "1. Landing (pre-signup)",
+        tabAuth: "2. Sign In / Sign Up",
+        tabApp: "3. DealPulse Workspace",
+        navProfiles: "Profiles",
+        navPricing: "Pricing (USD / EUR)",
+        login: "Log in",
+        signup: "Create account",
+        heroBadge: "Email & WhatsApp • Business hours respected • USD & EUR",
+        heroTitleBefore: "Turn leads into deposits and track your",
+        heroTitleHighlight: "net margin",
+        heroSubtitle: "One clean workspace to manage leads, secure deposits or bookings, send Email & WhatsApp follow-ups within your business hours, and monitor real profitability.",
+        heroCtaPrimary: "Create your account for free",
+        heroCtaSecondary: "Explore DealPulse workspace",
+        prof1Tag: "Providers & Coaches",
+        prof1Title: "Lead capture, deposits & sessions",
+        prof1Desc: "Follow up with leads, collect booking deposits, and schedule pre- and post-session reminders.",
+        prof2Tag: "Freelancers & Agencies",
+        prof2Title: "Quotes, deposits & project margin",
+        prof2Desc: "Track project milestones, payments received, and net margin once direct expenses are deducted.",
+        prof3Tag: "Wholesalers & Resellers",
+        prof3Title: "Batches, balances & restock alerts",
+        prof3Desc: "Manage batch orders, deposits/balances, direct costs, and restock follow-ups.",
+        perMonth: "/ month",
+        planStarterDesc: "Great for starting lead tracking, deposits, and Email & WhatsApp follow-ups.",
+        upsellBadge: "5% off renewal from Starter",
+        planProDesc: "Higher volume, full automated reminders, and detailed margin tracking.",
+        planBusinessDesc: "Built for high-volume operations, multi-batch orders, and cash-flow visibility.",
+        backHome: "← Home",
+        companyLabel: "Company name",
+        emailLabel: "Email address",
+        passwordLabel: "Password",
+        authSubtitleLogin: "Sign in to your workspace",
+        authSubtitleSignup: "Create your DealPulse account",
+        authSubmitLogin: "Sign in",
+        authSubmitSignup: "Create account",
+        logout: "Log out",
+        sendWindowLabel: "Sending window",
+        activeStatus: "Active",
+        newDossier: "+ New deal",
+        prospectsTitle: "Leads & Follow-Ups",
+        navDeposits: "Bookings & Deposits",
+        navMargins: "Cash & Margins",
+        navMessaging: "Messaging (Email & WA)",
+        navCatalog: "Catalog & Offers",
+        renewalNotice: "Renewal in 4 days",
+        upsellCopy: "Upgrade to Pro with 5% off your 1st month.",
+        scheduleSubtitle: "Follow-ups scheduled outside (08:30 – 19:00) automatically shift to opening hours.",
+        kpiToFollowup: "To follow up",
+        kpiPendingDeposit: "Pending deposits",
+        kpiCollected: "Collected",
+        kpiNetMargin: "Net margin",
+        item1Meta: "4-week coaching • Scheduled today at 10:00",
+        item2Meta: "25-unit batch • Shifted to 08:30 (outside night hours)",
+        sendWa: "Send WhatsApp",
+        sendEmail: "Send Email",
+        stopAction: "Stop",
+        modalTitle: "Quick new deal",
+        contactNameLabel: "Contact name",
+        channelLabel: "Channel",
+        amountLabel: "Amount ($)",
+        modalSubmit: "Add & schedule follow-up",
+        newDossierMeta: "New deal • Follow-up aligned with active window"
+      }
+    };
+
+    function setLocale(lang) {
+      currentLocale = lang;
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+
+      document.getElementById('preview-banner-label').textContent = dict.previewBanner;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (!dict[key]) return;
+        if (key === 'heroBadge') {
+          el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> ${dict[key]}`;
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.getElementById('lang-fr').className = lang === 'fr'
+        ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-600 text-white cursor-pointer'
+        : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer';
+      document.getElementById('lang-en').className = lang === 'en'
+        ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-600 text-white cursor-pointer'
+        : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer';
+
+      refreshAuthLabels();
+    }
+
+    function switchView(view) {
+      ['landing', 'auth', 'app'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+        const tab = document.getElementById('tab-' + v);
+        tab.className = v === view
+          ? 'px-3 py-1.5 rounded-lg font-medium bg-white/10 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer';
+      });
+    }
+
+    function refreshAuthLabels() {
+      const dict = I18N[currentLocale];
+      const isSignup = currentAuthMode === 'signup';
+      document.getElementById('field-company').classList.toggle('hidden', !isSignup);
+      document.getElementById('auth-subtitle').textContent = isSignup ? dict.authSubtitleSignup : dict.authSubtitleLogin;
+      document.getElementById('auth-submit-btn').textContent = isSignup ? dict.authSubmitSignup : dict.authSubmitLogin;
+      document.getElementById('btn-mode-login').className = !isSignup
+        ? 'py-2 rounded-lg bg-surfaceElev text-white cursor-pointer'
+        : 'py-2 rounded-lg text-slate-400 hover:text-white cursor-pointer';
+      document.getElementById('btn-mode-signup').className = isSignup
+        ? 'py-2 rounded-lg bg-surfaceElev text-white cursor-pointer'
+        : 'py-2 rounded-lg text-slate-400 hover:text-white cursor-pointer';
+    }
+
+    function setAuthMode(mode) {
+      currentAuthMode = mode;
+      refreshAuthLabels();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      switchView('app');
+    }
+
+    function openModal() {
+      document.getElementById('quick-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('quick-modal').classList.add('hidden');
+    }
+
+    function addDossier(e) {
+      e.preventDefault();
+      const dict = I18N[currentLocale];
+      const name = document.getElementById('m-name').value.trim();
+      const channel = document.getElementById('m-channel').value;
+      const amount = document.getElementById('m-amount').value;
+      const badgeClass = channel === 'WhatsApp'
+        ? 'bg-emerald-500/15 text-emerald-300'
+        : 'bg-indigo-500/20 text-indigo-300';
+      const sendLabel = channel === 'WhatsApp' ? dict.sendWa : dict.sendEmail;
+
+      const card = document.createElement('div');
+      card.className = 'bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+      card.innerHTML = `
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-white text-sm">${name}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${badgeClass} font-medium">${channel}</span>
+            <span class="text-xs font-semibold text-slate-300 tabular-nums">${amount} $</span>
+          </div>
+          <p class="text-xs text-slate-400">${dict.newDossierMeta}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="markDone(this)" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer">
+            ${sendLabel}
+          </button>
+          <button onclick="markDone(this)" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">
+            ${dict.stopAction}
+          </button>
+        </div>
+      `;
+      document.getElementById('dossier-list').prepend(card);
+      const kpi = document.getElementById('kpi-followups');
+      kpi.textContent = String(Number(kpi.textContent) + 1);
+      document.getElementById('m-name').value = '';
+      closeModal();
+    }
+
+    function markDone(btn) {
+      const card = btn.closest('.rounded-2xl');
+      if (card) card.remove();
+      const kpi = document.getElementById('kpi-followups');
+      const current = Number(kpi.textContent);
+      if (current > 0) kpi.textContent = String(current - 1);
+    }
+
+    setLocale('fr');
+  </script>
+</body>
+</html>
