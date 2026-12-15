@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DealPulse — Aperçu Interface</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07090F',
+            surface: '#111726',
+            surfaceElev: '#161F33',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .brand-gradient {
+      background: linear-gradient(135deg, #4F46E5 0%, #6366F1 48%, #10B981 100%);
+    }
+    .brand-gradient-text {
+      background: linear-gradient(135deg, #818CF8 0%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-emerald-300">
+
+  <!-- Barre supérieure de navigation d'aperçu + sélecteur de langue FR / EN -->
+  <div class="sticky top-0 z-50 bg-black/90 backdrop-blur border-b border-white/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="preview-banner-label" class="font-semibold text-slate-300">Aperçu interactif DealPulse</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-1">
+        <button onclick="switchView('landing')" id="tab-landing" class="px-3 py-1.5 rounded-lg font-medium bg-white/10 text-white cursor-pointer">
+          <span data-i18n="tabLanding">1. Accueil (avant compte)</span>
+        </button>
+        <button onclick="switchView('auth')" id="tab-auth" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer">
+          <span data-i18n="tabAuth">2. Connexion / Inscription</span>
+        </button>
+        <button onclick="switchView('app')" id="tab-app" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer">
+          <span data-i18n="tabApp">3. Espace DealPulse</span>
+        </button>
+      </div>
+
+      <!-- Sélecteur de langue FR / EN -->
+      <div class="flex items-center bg-surface border border-white/10 rounded-lg p-0.5">
+        <button onclick="setLocale('fr')" id="lang-fr" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-600 text-white cursor-pointer">
+          FR
+        </button>
+        <button onclick="setLocale('en')" id="lang-en" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer">
+          EN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VUE 1 : PAGE D'ACCUEIL (AVANT CRÉATION DE COMPTE)                     -->
+  <!-- ===================================================================== -->
+  <section id="view-landing" class="min-h-screen bg-obsidian">
+    <!-- Header -->
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-surface border border-white/10 flex items-center justify-center shadow-lg shadow-indigo-950/50">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="pulseGrad" x1="0" y1="28" x2="30" y2="4" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6366F1"/>
+                <stop offset="100%" stop-color="#10B981"/>
+              </linearGradient>
+            </defs>
+            <path d="M3 19H8L11 12L15 25L19 6L23 20L28 9M23 9H28V14" stroke="url(#pulseGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-lg tracking-tight text-white leading-none">
+            Deal<span class="brand-gradient-text">Pulse</span>
+          </div>
+          <div class="text-[10px] tracking-widest uppercase text-slate-400 mt-1">
+            Sales &amp; Follow-Up Automation
+          </div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#profiles" data-i18n="navProfiles" class="hover:text-white transition">Profils</a>
+        <a href="#pricing" data-i18n="navPricing" class="hover:text-white transition">Tarifs (USD / EUR)</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="switchView('auth')" data-i18n="login" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 hover:bg-white/5 border border-white/10 transition cursor-pointer">
+          Connexion
+        </button>
+        <button onclick="switchView('auth')" data-i18n="signup" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white brand-gradient hover:opacity-95 shadow-lg shadow-indigo-600/20 transition cursor-pointer">
+          Créer mon compte
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-12 text-center space-y-6">
+      <div data-i18n="heroBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-white/10 text-xs text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        E-mail &amp; WhatsApp • Horaires d'ouverture respectés • USD &amp; EUR
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight max-w-3xl mx-auto">
+        <span data-i18n="heroTitleBefore">Transformez vos prospects en acomptes et suivez votre</span>
+        <span data-i18n="heroTitleHighlight" class="brand-gradient-text">marge nette</span>.
+      </h1>
+
+      <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Un seul espace fluide pour gérer vos prospects, sécuriser vos acomptes ou rendez-vous,
+        envoyer vos relances E-mail et WhatsApp dans vos heures d'ouverture et piloter votre rentabilité réelle.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <button onclick="switchView('auth')" data-i18n="heroCtaPrimary" class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-white brand-gradient hover:opacity-95 shadow-lg shadow-indigo-600/25 transition cursor-pointer">
+          Créer mon compte gratuitement
+        </button>
+        <button onclick="switchView('app')" data-i18n="heroCtaSecondary" class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-slate-200 bg-surface hover:bg-surfaceElev border border-white/10 transition cursor-pointer">
+          Explorer l'espace DealPulse
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 Profils -->
+    <div id="profiles" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2">
+        <div data-i18n="prof1Tag" class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Prestataires &amp; Coachs</div>
+        <h3 data-i18n="prof1Title" class="font-bold text-white">Prise de contact, acomptes &amp; séances</h3>
+        <p data-i18n="prof1Desc" class="text-xs text-slate-400 leading-relaxed">
+          Relancez vos prospects, encaissez l'acompte de réservation et planifiez vos rappels avant et après rendez-vous.
+        </p>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2">
+        <div data-i18n="prof2Tag" class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Freelances &amp; Agences</div>
+        <h3 data-i18n="prof2Title" class="font-bold text-white">Devis, acomptes &amp; marge par mission</h3>
+        <p data-i18n="prof2Desc" class="text-xs text-slate-400 leading-relaxed">
+          Suivez l'avancement de chaque projet, les paiements reçus et votre marge nette une fois les charges déduites.
+        </p>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2">
+        <div data-i18n="prof3Tag" class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Grossistes &amp; Revendeurs</div>
+        <h3 data-i18n="prof3Title" class="font-bold text-white">Lots, soldes &amp; rappels de réassort</h3>
+        <p data-i18n="prof3Desc" class="text-xs text-slate-400 leading-relaxed">
+          Pilotez les commandes de lots, les acomptes/soldes, les coûts directs et les relances de réapprovisionnement.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tarifs -->
+    <div id="pricing" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3">
+          <div class="text-sm font-bold text-white">Starter</div>
+          <div class="text-2xl font-extrabold text-white tabular-nums">19 $ <span data-i18n="perMonth" class="text-xs font-normal text-slate-400">/ mois</span></div>
+          <p data-i18n="planStarterDesc" class="text-xs text-slate-400">Idéal pour démarrer le suivi prospects, acomptes et relances E-mail &amp; WhatsApp.</p>
+        </div>
+        <div class="bg-surfaceElev border border-indigo-500/50 rounded-2xl p-6 space-y-3">
+          <div data-i18n="upsellBadge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300">-5 % au renouvellement depuis Starter</div>
+          <div class="text-sm font-bold text-white">Pro</div>
+          <div class="text-2xl font-extrabold text-white tabular-nums">49 $ <span data-i18n="perMonth" class="text-xs font-normal text-slate-400">/ mois</span></div>
+          <p data-i18n="planProDesc" class="text-xs text-slate-400">Volumes élargis, rappels automatisés complets et pilotage détaillé des marges.</p>
+        </div>
+        <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3">
+          <div class="text-sm font-bold text-white">Business</div>
+          <div class="text-2xl font-extrabold text-white tabular-nums">99 $ <span data-i18n="perMonth" class="text-xs font-normal text-slate-400">/ mois</span></div>
+          <p data-i18n="planBusinessDesc" class="text-xs text-slate-400">Pour les opérations intensives, multi-lots et suivi consolidé de la trésorerie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VUE 2 : CONNEXION / INSCRIPTION                                       -->
+  <!-- ===================================================================== -->
+  <section id="view-auth" class="hidden min-h-screen bg-obsidian flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+              <defs>
+                <linearGradient id="authPulse" x1="0" y1="28" x2="30" y2="4" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6366F1"/>
+                  <stop offset="100%" stop-color="#10B981"/>
+                </linearGradient>
+              </defs>
+              <path d="M3 19H8L11 12L15 25L19 6L23 20L28 9M23 9H28V14" stroke="url(#authPulse)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-bold text-white text-base">DealPulse</h1>
+            <p id="auth-subtitle" class="text-xs text-slate-400">Connectez-vous à votre espace</p>
+          </div>
+        </div>
+        <button onclick="switchView('landing')" data-i18n="backHome" class="text-xs text-slate-400 hover:text-white cursor-pointer">← Accueil</button>
+      </div>
+
+      <div class="grid grid-cols-2 bg-obsidian p-1 rounded-xl border border-white/10 text-xs font-semibold">
+        <button onclick="setAuthMode('login')" id="btn-mode-login" data-i18n="login" class="py-2 rounded-lg bg-surfaceElev text-white cursor-pointer">Connexion</button>
+        <button onclick="setAuthMode('signup')" id="btn-mode-signup" data-i18n="signup" class="py-2 rounded-lg text-slate-400 hover:text-white cursor-pointer">Créer un compte</button>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="field-company" class="hidden space-y-1.5">
+          <label data-i18n="companyLabel" class="block text-xs font-medium text-slate-300">Nom de l'entreprise</label>
+          <input type="text" placeholder="Ex. Studio Horizon" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label data-i18n="emailLabel" class="block text-xs font-medium text-slate-300">Adresse e-mail</label>
+          <input id="auth-email" type="email" required placeholder="vous@entreprise.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label data-i18n="passwordLabel" class="block text-xs font-medium text-slate-300">Mot de passe</label>
+          <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient hover:opacity-95 transition cursor-pointer">
+          Se connecter
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VUE 3 : ESPACE DE TRAVAIL DEALPULSE (APRÈS CONNEXION)                 -->
+  <!-- ===================================================================== -->
+  <section id="view-app" class="hidden min-h-screen bg-obsidian flex flex-col lg:flex-row">
+    <!-- Sidebar sombre -->
+    <aside class="lg:w-72 bg-surface border-b lg:border-b-0 lg:border-r border-white/10 p-5 flex flex-col justify-between gap-6">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="sidePulse" x1="0" y1="28" x2="30" y2="4" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#6366F1"/>
+                    <stop offset="100%" stop-color="#10B981"/>
+                  </linearGradient>
+                </defs>
+                <path d="M3 19H8L11 12L15 25L19 6L23 20L28 9M23 9H28V14" stroke="url(#sidePulse)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-sm text-white leading-none">
+                Deal<span class="brand-gradient-text">Pulse</span>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-1">Atelier Horizon • USD</div>
+            </div>
+          </div>
+          <button onclick="switchView('auth')" data-i18n="logout" class="text-[11px] text-slate-400 hover:text-rose-400 cursor-pointer">
+            Déconnexion
+          </button>
+        </div>
+
+        <!-- Horaires d'ouverture / fermeture -->
+        <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span data-i18n="sendWindowLabel" class="text-slate-400 font-medium">Fenêtre d'envoi</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span data-i18n="activeStatus">Actif</span>
+            </span>
+          </div>
+          <div class="text-xs font-semibold text-white tabular-nums">08:30 – 19:00</div>
+        </div>
+
+        <button onclick="openModal()" data-i18n="newDossier" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient hover:opacity-95 shadow-lg shadow-indigo-600/20 transition cursor-pointer">
+          + Nouveau dossier
+        </button>
+
+        <nav class="space-y-1 text-sm">
+          <div class="px-3 py-2 rounded-xl bg-white/10 text-white font-semibold flex items-center justify-between">
+            <span data-i18n="prospectsTitle">Prospects &amp; Relances</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 tabular-nums">3</span>
+          </div>
+          <div data-i18n="navDeposits" class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition">
+            RDV &amp; Acomptes
+          </div>
+          <div data-i18n="navMargins" class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition">
+            Caisse &amp; Marges
+          </div>
+          <div data-i18n="navMessaging" class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition">
+            Messagerie (E-mail &amp; WA)
+          </div>
+          <div data-i18n="navCatalog" class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition">
+            Catalogue &amp; Offres
+          </div>
+        </nav>
+      </div>
+
+      <!-- Upsell discret fin de période -->
+      <div class="bg-gradient-to-br from-indigo-950/90 to-emerald-950/60 border border-white/10 rounded-xl p-3.5 space-y-2">
+        <div data-i18n="renewalNotice" class="text-[11px] font-semibold text-emerald-300">Renouvellement dans 4 j.</div>
+        <p data-i18n="upsellCopy" class="text-xs text-slate-200 leading-snug">
+          Passez sur <span class="font-bold text-white">Pro</span> avec <span class="text-emerald-400 font-semibold">-5 %</span> sur le 1er mois.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Contenu principal : Prospects & Relances -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 data-i18n="prospectsTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Prospects &amp; Relances</h1>
+          <p data-i18n="scheduleSubtitle" class="text-xs text-slate-400 mt-1">
+            Les relances programmées hors plage (08:30 – 19:00) sont automatiquement ajustées à l'ouverture.
+          </p>
+        </div>
+        <button onclick="openModal()" data-i18n="newDossier" class="sm:hidden w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient cursor-pointer">
+          + Nouveau dossier
+        </button>
+      </div>
+
+      <!-- 4 Cartes KPI -->
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-surface border border-white/10 rounded-2xl p-4">
+          <div data-i18n="kpiToFollowup" class="text-xs text-slate-400">À relancer</div>
+          <div id="kpi-followups" class="text-2xl font-extrabold text-white mt-1 tabular-nums">3</div>
+        </div>
+        <div class="bg-surface border bor
