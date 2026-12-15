@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>DealPulse — Aperçu Interface</title>
-<meta name="claude:search" content="DealPulse is a bilingual French/English SaaS preview for sales follow-up automation. Visitors browse a landing page, a sign-in screen and a dark dashboard with leads, deposits, margins and WhatsApp/email reminders sent within business hours. Similar to a lightweight CRM." />
+<title>DealPulse — Workspace & Sales Automation</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 tailwind.config={darkMode:'class',theme:{extend:{colors:{obsidian:'#07090F',surface:'#111726',surfaceElev:'#161F33'}}}}
 </script>
@@ -23,10 +23,12 @@ details[open] .chev{transform:rotate(180deg)}
 </head>
 <body class="bg-obsidian text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-emerald-300">
 
-<!-- Barre d’aperçu -->
+<!-- Barre supérieure -->
 <div class="sticky top-0 z-50 bg-black/90 backdrop-blur border-b border-white/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-  <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span class="font-semibold text-slate-300" data-fr="Aperçu interactif DealPulse" data-en="DealPulse Interactive Preview"></span></div>
+  <div class="flex items-center gap-2">
+    <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+    <span id="sync-label" class="font-semibold text-slate-300" data-fr="DealPulse • Mode local" data-en="DealPulse • Local mode"></span>
+  </div>
   <div class="flex flex-wrap items-center gap-2">
     <div class="flex items-center gap-1">
       <button onclick="switchView('landing')" id="tab-landing" class="px-3 py-1.5 rounded-lg font-medium bg-white/10 text-white cursor-pointer" data-fr="1. Accueil" data-en="1. Landing"></button>
@@ -66,7 +68,6 @@ details[open] .chev{transform:rotate(180deg)}
     </div>
   </header>
 
-  <!-- Hero -->
   <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-10 text-center space-y-6">
     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-white/10 text-xs text-slate-300">
       <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -141,34 +142,37 @@ details[open] .chev{transform:rotate(180deg)}
     <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xs font-semibold uppercase tracking-wider text-indigo-400" data-fr="Grossistes &amp; Revendeurs" data-en="Wholesalers &amp; Resellers"></div><h3 class="font-bold text-white" data-fr="Lots, soldes &amp; rappels de réassort" data-en="Batches, balances &amp; restock alerts"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Pilotez les commandes de lots, les acomptes/soldes, les coûts directs et les relances de réapprovisionnement." data-en="Manage batch orders, deposits/balances, direct costs and restock follow-ups."></p></div>
   </div>
 
-  <!-- Témoignages -->
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 grid grid-cols-1 md:grid-cols-2 gap-4">
-    <figure class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3"><div class="text-amber-300 text-sm">★★★★★</div><blockquote class="text-sm text-slate-200 leading-relaxed" data-fr="« Je relançais à la main et j’oubliais la moitié des clients. Avec DealPulse, mes acomptes arrivent avant même le rendez-vous. »" data-en="“I used to chase by hand and forget half my clients. With DealPulse, deposits arrive before the appointment.”"></blockquote><figcaption class="text-xs text-slate-400">Awa K. — <span data-fr="Coach bien-être, Cotonou" data-en="Wellness coach, Cotonou"></span></figcaption></figure>
-    <figure class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3"><div class="text-amber-300 text-sm">★★★★★</div><blockquote class="text-sm text-slate-200 leading-relaxed" data-fr="« Enfin je vois ma marge réelle par lot. Les relances de réassort m’ont fait gagner des commandes que je laissais filer. »" data-en="“I finally see my real margin per batch. Restock reminders won me orders I used to let slip.”"></blockquote><figcaption class="text-xs text-slate-400">Marc D. — <span data-fr="Grossiste, Lomé" data-en="Wholesaler, Lomé"></span></figcaption></figure>
-  </div>
-
   <!-- Tarifs -->
   <div id="pricing" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
     <div class="text-center mb-8 space-y-2"><h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-fr="Des tarifs simples" data-en="Simple pricing"></h2><p class="text-sm text-slate-400" data-fr="Prix en USD, facturation possible en EUR. Sans engagement." data-en="Priced in USD, EUR billing available. No commitment."></p></div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3">
-        <div class="text-sm font-bold text-white">Starter</div>
-        <div class="text-2xl font-extrabold text-white tabular-nums">19 $ <span class="text-xs font-normal text-slate-400" data-fr="/ mois" data-en="/ month"></span></div>
-        <p class="text-xs text-slate-400" data-fr="Idéal pour démarrer le suivi prospects, acomptes et relances E-mail &amp; WhatsApp." data-en="Great for starting lead tracking, deposits and Email &amp; WhatsApp follow-ups."></p>
-        <ul class="text-xs text-slate-300 space-y-1.5"><li>✓ <span data-fr="100 dossiers actifs" data-en="100 active deals"></span></li><li>✓ <span data-fr="Fenêtre d’envoi" data-en="Sending window"></span></li><li>✓ <span data-fr="1 utilisateur" data-en="1 user"></span></li></ul>
+      <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3 flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="text-sm font-bold text-white">Starter</div>
+          <div class="text-2xl font-extrabold text-white tabular-nums">19 $ <span class="text-xs font-normal text-slate-400" data-fr="/ mois" data-en="/ month"></span></div>
+          <p class="text-xs text-slate-400" data-fr="Idéal pour démarrer le suivi prospects, acomptes et relances E-mail &amp; WhatsApp." data-en="Great for starting lead tracking, deposits and Email &amp; WhatsApp follow-ups."></p>
+          <ul class="text-xs text-slate-300 space-y-1.5"><li>✓ <span data-fr="100 dossiers actifs" data-en="100 active deals"></span></li><li>✓ <span data-fr="Fenêtre d’envoi" data-en="Sending window"></span></li><li>✓ <span data-fr="1 utilisateur" data-en="1 user"></span></li></ul>
+        </div>
+        <button onclick="openCheckout('starter')" class="w-full py-2 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/15 cursor-pointer" data-fr="Choisir Starter" data-en="Choose Starter"></button>
       </div>
-      <div class="bg-surfaceElev border border-indigo-500/50 rounded-2xl p-6 space-y-3 relative">
-        <div class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300" data-fr="-5 % au renouvellement depuis Starter" data-en="5% off renewal from Starter"></div>
-        <div class="text-sm font-bold text-white">Pro <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full brand-gradient" data-fr="Populaire" data-en="Popular"></span></div>
-        <div class="text-2xl font-extrabold text-white tabular-nums">49 $ <span class="text-xs font-normal text-slate-400" data-fr="/ mois" data-en="/ month"></span></div>
-        <p class="text-xs text-slate-400" data-fr="Volumes élargis, rappels automatisés complets et pilotage détaillé des marges." data-en="Higher volume, full automated reminders and detailed margin tracking."></p>
-        <ul class="text-xs text-slate-300 space-y-1.5"><li>✓ <span data-fr="1 000 dossiers actifs" data-en="1,000 active deals"></span></li><li>✓ <span data-fr="Marges &amp; coûts directs" data-en="Margins &amp; direct costs"></span></li><li>✓ <span data-fr="3 utilisateurs" data-en="3 users"></span></li></ul>
+      <div class="bg-surfaceElev border border-indigo-500/50 rounded-2xl p-6 space-y-3 relative flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300" data-fr="-5 % au renouvellement depuis Starter" data-en="5% off renewal from Starter"></div>
+          <div class="text-sm font-bold text-white">Pro <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full brand-gradient" data-fr="Populaire" data-en="Popular"></span></div>
+          <div class="text-2xl font-extrabold text-white tabular-nums">49 $ <span class="text-xs font-normal text-slate-400" data-fr="/ mois" data-en="/ month"></span></div>
+          <p class="text-xs text-slate-400" data-fr="Volumes élargis, rappels automatisés complets et pilotage détaillé des marges." data-en="Higher volume, full automated reminders and detailed margin tracking."></p>
+          <ul class="text-xs text-slate-300 space-y-1.5"><li>✓ <span data-fr="1 000 dossiers actifs" data-en="1,000 active deals"></span></li><li>✓ <span data-fr="Marges &amp; coûts directs" data-en="Margins &amp; direct costs"></span></li><li>✓ <span data-fr="3 utilisateurs" data-en="3 users"></span></li></ul>
+        </div>
+        <button onclick="openCheckout('pro')" class="w-full py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer" data-fr="Choisir Pro" data-en="Choose Pro"></button>
       </div>
-      <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3">
-        <div class="text-sm font-bold text-white">Business</div>
-        <div class="text-2xl font-extrabold text-white tabular-nums">99 $ <span class="text-xs font-normal text-slate-400" data-fr="/ mois" data-en="/ month"></span></div>
-        <p class="text-xs text-slate-400" data-fr="Pour les opérations intensives, multi-lots et suivi consolidé de la trésorerie." data-en="Built for high-volume operations, multi-batch orders and cash-flow visibility."></p>
-        <ul class="text-xs text-slate-300 space-y-1.5"><li>✓ <span data-fr="Dossiers illimités" data-en="Unlimited deals"></span></li><li>✓ <span data-fr="Trésorerie consolidée" data-en="Consolidated cash flow"></span></li><li>✓ <span data-fr="10 utilisateurs + support prioritaire" data-en="10 users + priority support"></span></li></ul>
+      <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3 flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="text-sm font-bold text-white">Business</div>
+          <div class="text-2xl font-extrabold text-white tabular-nums">99 $ <span class="text-xs font-normal text-slate-400" data-fr="/ mois" data-en="/ month"></span></div>
+          <p class="text-xs text-slate-400" data-fr="Pour les opérations intensives, multi-lots et suivi consolidé de la trésorerie." data-en="Built for high-volume operations, multi-batch orders and cash-flow visibility."></p>
+          <ul class="text-xs text-slate-300 space-y-1.5"><li>✓ <span data-fr="Dossiers illimités" data-en="Unlimited deals"></span></li><li>✓ <span data-fr="Trésorerie consolidée" data-en="Consolidated cash flow"></span></li><li>✓ <span data-fr="10 utilisateurs + support prioritaire" data-en="10 users + priority support"></span></li></ul>
+        </div>
+        <button onclick="openCheckout('business')" class="w-full py-2 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/15 cursor-pointer" data-fr="Choisir Business" data-en="Choose Business"></button>
       </div>
     </div>
   </div>
@@ -181,17 +185,10 @@ details[open] .chev{transform:rotate(180deg)}
     <details class="bg-surface border border-white/10 rounded-2xl p-4"><summary class="flex justify-between items-center text-sm font-semibold text-white"><span data-fr="Puis-je annuler à tout moment ?" data-en="Can I cancel anytime?"></span><span class="chev text-slate-400">⌄</span></summary><p class="text-xs text-slate-400 mt-3 leading-relaxed" data-fr="Oui, sans engagement ni frais cachés. Vos données restent exportables en CSV." data-en="Yes, no commitment or hidden fees. Your data stays exportable as CSV."></p></details>
   </div>
 
-  <!-- CTA final + footer -->
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-12">
-    <div class="brand-gradient rounded-2xl p-8 text-center space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-white" data-fr="Prêt à relancer sans y penser ?" data-en="Ready to follow up on autopilot?"></h2>
-      <button onclick="switchView('auth','signup')" class="px-6 py-3 rounded-xl text-sm font-semibold text-indigo-700 bg-white hover:bg-slate-100 cursor-pointer" data-fr="Commencer gratuitement" data-en="Start for free"></button>
-    </div>
-  </div>
   <footer class="border-t border-white/10 py-6 text-center text-[11px] text-slate-500">© 2026 DealPulse • <span data-fr="Confidentialité" data-en="Privacy"></span> • <span data-fr="Conditions" data-en="Terms"></span> • Contact</footer>
 </section>
 
-<!-- ============ VUE 2 : AUTH ============ -->
+<!-- ============ VUE 2 : AUTH SUPABASE ============ -->
 <section id="view-auth" class="hidden min-h-screen bg-obsidian flex items-center justify-center p-4">
   <div class="w-full max-w-md bg-surface border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
     <div class="flex items-center justify-between">
@@ -207,149 +204,268 @@ details[open] .chev{transform:rotate(180deg)}
     </div>
     <ul id="auth-perks" class="hidden text-xs text-slate-300 space-y-1.5 bg-obsidian/60 border border-white/10 rounded-xl p-3">
       <li>✓ <span data-fr="14 jours d’essai, sans carte bancaire" data-en="14-day trial, no credit card"></span></li>
-      <li>✓ <span data-fr="Configuration en moins de 5 minutes" data-en="Setup in under 5 minutes"></span></li>
+      <li>✓ <span data-fr="Synchronisation Supabase en direct" data-en="Live Supabase sync"></span></li>
       <li>✓ <span data-fr="Relances WhatsApp &amp; E-mail incluses" data-en="WhatsApp &amp; Email follow-ups included"></span></li>
     </ul>
+    <div id="auth-feedback" class="hidden text-xs rounded-xl p-3 border"></div>
     <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
-      <div id="field-company" class="hidden space-y-1.5"><label class="block text-xs font-medium text-slate-300" data-fr="Nom de l’entreprise" data-en="Company name"></label><input type="text" placeholder="Studio Horizon" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" /></div>
-      <div class="space-y-1.5"><label class="block text-xs font-medium text-slate-300" data-fr="Adresse e-mail" data-en="Email address"></label><input type="email" required placeholder="vous@entreprise.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" /></div>
-      <div class="space-y-1.5"><label class="block text-xs font-medium text-slate-300" data-fr="Mot de passe" data-en="Password"></label><input type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" /></div>
+      <div id="field-company" class="hidden space-y-1.5"><label class="block text-xs font-medium text-slate-300" data-fr="Nom de l’entreprise" data-en="Company name"></label><input id="auth-company" type="text" placeholder="Atelier Horizon" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" /></div>
+      <div class="space-y-1.5"><label class="block text-xs font-medium text-slate-300" data-fr="Adresse e-mail" data-en="Email address"></label><input id="auth-email" type="email" required placeholder="vous@entreprise.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" /></div>
+      <div class="space-y-1.5"><label class="block text-xs font-medium text-slate-300" data-fr="Mot de passe" data-en="Password"></label><input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" /></div>
       <button type="submit" id="auth-submit-btn" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient hover:opacity-95 transition cursor-pointer"></button>
     </form>
-    <p class="text-[11px] text-slate-500 text-center" data-fr="🔒 Données chiffrées • Aucun spam, jamais" data-en="🔒 Encrypted data • No spam, ever"></p>
+    <p class="text-[11px] text-slate-500 text-center" data-fr="🔒 Authentification Supabase + RLS • Données isolées par compte" data-en="🔒 Supabase Auth + RLS • Account-isolated data"></p>
   </div>
 </section>
 
-<!-- ============ VUE 3 : ESPACE ============ -->
+<!-- ============ VUE 3 : ESPACE DE TRAVAIL COMPLET ============ -->
 <section id="view-app" class="hidden min-h-screen bg-obsidian flex flex-col lg:flex-row">
   <aside class="lg:w-72 bg-surface border-b lg:border-b-0 lg:border-r border-white/10 p-5 flex flex-col justify-between gap-6">
     <div class="space-y-5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="pg3" x1="0" y1="28" x2="30" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><path d="M3 19H8L11 12L15 25L19 6L23 20L28 9M23 9H28V14" stroke="url(#pg3)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="font-bold text-sm text-white leading-none">Deal<span class="brand-gradient-text">Pulse</span></div><div class="text-[11px] text-slate-400 mt-1">Atelier Horizon • USD</div></div>
+          <div>
+            <div class="font-bold text-sm text-white leading-none">Deal<span class="brand-gradient-text">Pulse</span></div>
+            <div id="sidebar-workspace-meta" class="text-[11px] text-slate-400 mt-1">Atelier Horizon • USD</div>
+          </div>
         </div>
-        <button onclick="switchView('auth')" class="text-[11px] text-slate-400 hover:text-rose-400 cursor-pointer" data-fr="Déconnexion" data-en="Log out"></button>
+        <button onclick="handleSignOut()" class="text-[11px] text-slate-400 hover:text-rose-400 cursor-pointer" data-fr="Déconnexion" data-en="Log out"></button>
       </div>
 
       <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3 space-y-2">
-        <div class="flex items-center justify-between text-[11px]"><span class="text-slate-400 font-medium" data-fr="Fenêtre d’envoi" data-en="Sending window"></span>
-          <span id="window-status-badge" class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold"><span id="window-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span id="window-status-text"></span></span></div>
-        <div class="text-xs font-semibold text-white tabular-nums">08:30 – 19:00</div>
-        <div class="pt-1 border-t border-white/10 flex items-center justify-between gap-2 text-[11px]"><label for="sim-time" class="text-slate-400" data-fr="Heure simulée" data-en="Simulated time"></label><input id="sim-time" type="time" value="10:00" onchange="updateWindowStatus()" class="bg-surface border border-white/10 rounded-lg px-2 py-0.5 text-white tabular-nums" /></div>
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="text-slate-400 font-medium" data-fr="Fenêtre d’envoi" data-en="Sending window"></span>
+          <span id="window-status-badge" class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold"><span id="window-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span id="window-status-text"></span></span>
+        </div>
+        <div id="sidebar-window-hours" class="text-xs font-semibold text-white tabular-nums">08:30 – 19:00</div>
+        <div class="pt-1 border-t border-white/10 flex items-center justify-between gap-2 text-[11px]">
+          <label for="sim-time" class="text-slate-400" data-fr="Heure simulée" data-en="Simulated time"></label>
+          <input id="sim-time" type="time" value="10:00" onchange="updateWindowStatus()" class="bg-surface border border-white/10 rounded-lg px-2 py-0.5 text-white tabular-nums" />
+        </div>
       </div>
 
       <button onclick="openModal()" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient hover:opacity-95 shadow-lg shadow-indigo-600/20 transition cursor-pointer" data-fr="+ Nouveau dossier" data-en="+ New deal"></button>
 
       <nav class="space-y-1 text-sm">
-        <div class="px-3 py-2 rounded-xl bg-white/10 text-white font-semibold flex items-center justify-between"><span data-fr="Prospects &amp; Relances" data-en="Leads &amp; Follow-Ups"></span><span id="nav-followup-count" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 tabular-nums">2</span></div>
-        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="RDV &amp; Acomptes" data-en="Bookings &amp; Deposits"></div>
-        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="Caisse &amp; Marges" data-en="Cash &amp; Margins"></div>
-        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="Messagerie (E-mail &amp; WA)" data-en="Messaging (Email &amp; WA)"></div>
-        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="Catalogue &amp; Offres" data-en="Catalog &amp; Offers"></div>
-        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="Paramètres" data-en="Settings"></div>
+        <button onclick="switchAppTab('leads')" id="nav-btn-leads" class="w-full text-left px-3 py-2 rounded-xl bg-white/10 text-white font-semibold flex items-center justify-between cursor-pointer">
+          <span data-fr="Prospects &amp; Relances" data-en="Leads &amp; Follow-Ups"></span>
+          <span id="nav-followup-count" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 tabular-nums">2</span>
+        </button>
+        <button onclick="switchAppTab('deposits')" id="nav-btn-deposits" class="w-full text-left px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition flex items-center justify-between cursor-pointer">
+          <span data-fr="RDV &amp; Acomptes" data-en="Bookings &amp; Deposits"></span>
+          <span id="nav-deposit-count" class="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 tabular-nums">2</span>
+        </button>
+        <button onclick="switchAppTab('margins')" id="nav-btn-margins" class="w-full text-left px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition cursor-pointer" data-fr="Caisse &amp; Marges" data-en="Cash &amp; Margins"></button>
+        <button onclick="switchAppTab('messaging')" id="nav-btn-messaging" class="w-full text-left px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition cursor-pointer" data-fr="Messagerie (E-mail &amp; WA)" data-en="Messaging (Email &amp; WA)"></button>
+        <button onclick="switchAppTab('catalog')" id="nav-btn-catalog" class="w-full text-left px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition cursor-pointer" data-fr="Catalogue &amp; Offres" data-en="Catalog &amp; Offers"></button>
+        <button onclick="switchAppTab('settings')" id="nav-btn-settings" class="w-full text-left px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition cursor-pointer" data-fr="Paramètres" data-en="Settings"></button>
       </nav>
     </div>
+
     <div class="bg-gradient-to-br from-indigo-950/90 to-emerald-950/60 border border-white/10 rounded-xl p-3.5 space-y-2">
       <div class="text-[11px] font-semibold text-emerald-300" data-fr="Renouvellement dans 4 j." data-en="Renewal in 4 days"></div>
       <p class="text-xs text-slate-200 leading-snug" data-fr="Passez sur Pro avec -5 % sur le 1er mois." data-en="Upgrade to Pro with 5% off your 1st month."></p>
-      <button class="text-[11px] font-semibold text-white brand-gradient px-3 py-1.5 rounded-lg cursor-pointer" data-fr="Voir l’offre Pro" data-en="See Pro plan"></button>
+      <button onclick="switchAppTab('settings')" class="text-[11px] font-semibold text-white brand-gradient px-3 py-1.5 rounded-lg cursor-pointer" data-fr="Voir l’offre Pro" data-en="See Pro plan"></button>
     </div>
   </aside>
 
   <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
-    <!-- Bienvenue -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight"><span id="greet"></span> <span class="brand-gradient-text">Atelier Horizon</span> 👋</h1>
-        <p class="text-xs text-slate-400 mt-1" data-fr="Les relances programmées hors plage (08:30 – 19:00) sont automatiquement ajustées à l’ouverture." data-en="Follow-ups scheduled outside (08:30 – 19:00) automatically shift to opening hours."></p>
+        <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight"><span id="greet"></span> <span id="header-company-name" class="brand-gradient-text">Atelier Horizon</span> 👋</h1>
+        <p id="header-window-note" class="text-xs text-slate-400 mt-1"></p>
       </div>
       <button onclick="openModal()" class="sm:hidden w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient cursor-pointer" data-fr="+ Nouveau dossier" data-en="+ New deal"></button>
     </div>
 
     <!-- KPI -->
     <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-surface border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400" data-fr="À relancer" data-en="To follow up"></div><div id="kpi-followups" class="text-2xl font-extrabold text-white mt-1 tabular-nums">2</div><div class="text-[11px] text-slate-500 mt-1" data-fr="aujourd’hui" data-en="today"></div></div>
-      <div class="bg-surface border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400" data-fr="Acomptes en attente" data-en="Pending deposits"></div><div class="text-2xl font-extrabold text-amber-300 mt-1 tabular-nums">450 $</div><div class="text-[11px] text-slate-500 mt-1" data-fr="2 dossiers" data-en="2 deals"></div></div>
-      <div class="bg-surface border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400" data-fr="Encaissé" data-en="Collected"></div><div class="text-2xl font-extrabold text-white mt-1 tabular-nums">1 850 $</div><div class="text-[11px] text-emerald-400 mt-1">▲ 12 % <span class="text-slate-500" data-fr="vs semaine dernière" data-en="vs last week"></span></div></div>
-      <div class="bg-surface border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400" data-fr="Marge nette" data-en="Net margin"></div><div class="text-2xl font-extrabold brand-gradient-text mt-1 tabular-nums">+1 120 $</div><div class="text-[11px] text-slate-500 mt-1" data-fr="60 % de taux de marge" data-en="60% margin rate"></div></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-4">
+        <div class="text-xs text-slate-400" data-fr="À relancer" data-en="To follow up"></div>
+        <div id="kpi-followups" class="text-2xl font-extrabold text-white mt-1 tabular-nums">2</div>
+        <div class="text-[11px] text-slate-500 mt-1" data-fr="file active" data-en="active queue"></div>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-4">
+        <div class="text-xs text-slate-400" data-fr="Acomptes en attente" data-en="Pending deposits"></div>
+        <div id="kpi-pending-deposits" class="text-2xl font-extrabold text-amber-300 mt-1 tabular-nums">450 $</div>
+        <div id="kpi-pending-count" class="text-[11px] text-slate-500 mt-1">2 dossiers</div>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-4">
+        <div class="text-xs text-slate-400" data-fr="Encaissé" data-en="Collected"></div>
+        <div id="kpi-collected" class="text-2xl font-extrabold text-white mt-1 tabular-nums">1 850 $</div>
+        <div class="text-[11px] text-emerald-400 mt-1">▲ <span data-fr="synchronisé" data-en="synced"></span></div>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-4">
+        <div class="text-xs text-slate-400" data-fr="Marge nette" data-en="Net margin"></div>
+        <div id="kpi-margin" class="text-2xl font-extrabold brand-gradient-text mt-1 tabular-nums">+1 120 $</div>
+        <div id="kpi-margin-rate" class="text-[11px] text-slate-500 mt-1">61 %</div>
+      </div>
     </div>
 
-    <!-- Démarrage + graphique -->
-    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <!-- ONGLET 1 : PROSPECTS & RELANCES -->
+    <div id="panel-leads" class="space-y-6">
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><h2 class="font-bold text-white text-sm" data-fr="Premiers pas" data-en="Getting started"></h2><span class="text-xs text-emerald-300 tabular-nums">3/5</span></div>
+          <div class="h-1.5 rounded-full bg-obsidian overflow-hidden"><div class="h-full w-3/5 brand-gradient"></div></div>
+          <ul class="text-xs space-y-2">
+            <li class="text-slate-400 line-through">✓ <span data-fr="Créer votre compte" data-en="Create your account"></span></li>
+            <li class="text-slate-400 line-through">✓ <span data-fr="Définir vos horaires d’envoi" data-en="Set your sending hours"></span></li>
+            <li class="text-slate-400 line-through">✓ <span data-fr="Ajouter un premier dossier" data-en="Add your first deal"></span></li>
+            <li class="text-slate-200">○ <span data-fr="Connecter WhatsApp" data-en="Connect WhatsApp"></span></li>
+            <li class="text-slate-200">○ <span data-fr="Personnaliser un modèle de message" data-en="Customise a message template"></span></li>
+          </ul>
+        </div>
+        <div class="xl:col-span-2 bg-surface border border-white/10 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><h2 class="font-bold text-white text-sm" data-fr="Encaissements — 7 derniers jours" data-en="Collections — last 7 days"></h2><span id="chart-total-label" class="text-xs text-slate-400 tabular-nums">1 850 $</span></div>
+          <div class="flex items-end gap-2 h-28">
+            <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:35%"></div><span class="text-[10px] text-slate-500" data-fr="Lun" data-en="Mon"></span></div>
+            <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:55%"></div><span class="text-[10px] text-slate-500" data-fr="Mar" data-en="Tue"></span></div>
+            <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:30%"></div><span class="text-[10px] text-slate-500" data-fr="Mer" data-en="Wed"></span></div>
+            <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/60" style="height:75%"></div><span class="text-[10px] text-slate-500" data-fr="Jeu" data-en="Thu"></span></div>
+            <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md brand-gradient" style="height:100%"></div><span class="text-[10px] text-slate-500" data-fr="Ven" data-en="Fri"></span></div>
+            <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:45%"></div><span class="text-[10px] text-slate-500" data-fr="Sam" data-en="Sat"></span></div>
+            <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/30" style="height:15%"></div><span class="text-[10px] text-slate-500" data-fr="Dim" data-en="Sun"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <div class="xl:col-span-2 space-y-3">
+          <h2 class="font-bold text-white text-sm" data-fr="Relances du jour" data-en="Today’s follow-ups"></h2>
+          <div id="dossier-list" class="space-y-3"></div>
+        </div>
+        <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-3 h-fit">
+          <h2 class="font-bold text-white text-sm" data-fr="Activité récente" data-en="Recent activity"></h2>
+          <ul id="activity-feed" class="text-xs space-y-3"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ONGLET 2 : RDV & ACOMPTES -->
+    <div id="panel-deposits" class="hidden space-y-4">
+      <h2 class="font-bold text-white text-base" data-fr="Suivi des RDV, acomptes &amp; soldes" data-en="Bookings, deposits &amp; balances"></h2>
+      <div id="deposits-list" class="space-y-3"></div>
+    </div>
+
+    <!-- ONGLET 3 : CAISSE & MARGES -->
+    <div id="panel-margins" class="hidden space-y-5">
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-4">
+        <h2 class="font-bold text-white text-base" data-fr="Ajouter une opération (Encaissement ou Coût direct)" data-en="Record a transaction (Income or Direct Cost)"></h2>
+        <form onsubmit="addCashEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="cash-label" type="text" required placeholder="Ex. Solde lot / Achat fournitures" class="sm:col-span-2 px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+          <select id="cash-type" class="px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+            <option value="in" data-fr="Encaissement (+)" data-en="Income (+)"></option>
+            <option value="cost" data-fr="Coût direct (-)" data-en="Direct cost (-)"></option>
+          </select>
+          <div class="flex gap-2">
+            <input id="cash-amount" type="number" min="1" required placeholder="200" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer" data-fr="Ajouter" data-en="Add"></button>
+          </div>
+        </form>
+      </div>
+      <div id="cash-ledger" class="space-y-2.5"></div>
+    </div>
+
+    <!-- ONGLET 4 : MESSAGERIE -->
+    <div id="panel-messaging" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-3">
-        <div class="flex items-center justify-between"><h2 class="font-bold text-white text-sm" data-fr="Premiers pas" data-en="Getting started"></h2><span class="text-xs text-emerald-300 tabular-nums">3/5</span></div>
-        <div class="h-1.5 rounded-full bg-obsidian overflow-hidden"><div class="h-full w-3/5 brand-gradient"></div></div>
-        <ul class="text-xs space-y-2">
-          <li class="text-slate-400 line-through">✓ <span data-fr="Créer votre compte" data-en="Create your account"></span></li>
-          <li class="text-slate-400 line-through">✓ <span data-fr="Définir vos horaires d’envoi" data-en="Set your sending hours"></span></li>
-          <li class="text-slate-400 line-through">✓ <span data-fr="Ajouter un premier dossier" data-en="Add your first deal"></span></li>
-          <li class="text-slate-200">○ <span data-fr="Connecter WhatsApp" data-en="Connect WhatsApp"></span></li>
-          <li class="text-slate-200">○ <span data-fr="Personnaliser un modèle de message" data-en="Customise a message template"></span></li>
-        </ul>
-      </div>
-      <div class="xl:col-span-2 bg-surface border border-white/10 rounded-2xl p-5 space-y-3">
-        <div class="flex items-center justify-between"><h2 class="font-bold text-white text-sm" data-fr="Encaissements — 7 derniers jours" data-en="Collections — last 7 days"></h2><span class="text-xs text-slate-400 tabular-nums">1 850 $</span></div>
-        <div class="flex items-end gap-2 h-28">
-          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:35%"></div><span class="text-[10px] text-slate-500" data-fr="Lun" data-en="Mon"></span></div>
-          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:55%"></div><span class="text-[10px] text-slate-500" data-fr="Mar" data-en="Tue"></span></div>
-          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:30%"></div><span class="text-[10px] text-slate-500" data-fr="Mer" data-en="Wed"></span></div>
-          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/60" style="height:75%"></div><span class="text-[10px] text-slate-500" data-fr="Jeu" data-en="Thu"></span></div>
-          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md brand-gradient" style="height:100%"></div><span class="text-[10px] text-slate-500" data-fr="Ven" data-en="Fri"></span></div>
-          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:45%"></div><span class="text-[10px] text-slate-500" data-fr="Sam" data-en="Sat"></span></div>
-          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/30" style="height:15%"></div><span class="text-[10px] text-slate-500" data-fr="Dim" data-en="Sun"></span></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">WhatsApp</span>
+          <button onclick="copyTemplate('tpl-wa')" class="text-xs text-indigo-300 hover:text-white cursor-pointer" data-fr="Copier le modèle" data-en="Copy template"></button>
         </div>
+        <textarea id="tpl-wa" rows="4" class="w-full rounded-xl bg-obsidian border border-white/10 p-3 text-xs text-slate-200 leading-relaxed">Bonjour {nom}, suite à notre échange, votre créneau / dossier de {montant} est pré-réservé. Souhaitez-vous que je vous envoie le lien d'acompte maintenant ?</textarea>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300">E-mail</span>
+          <button onclick="copyTemplate('tpl-em')" class="text-xs text-indigo-300 hover:text-white cursor-pointer" data-fr="Copier le modèle" data-en="Copy template"></button>
+        </div>
+        <textarea id="tpl-em" rows="4" class="w-full rounded-xl bg-obsidian border border-white/10 p-3 text-xs text-slate-200 leading-relaxed">Bonjour {nom}, je reviens vers vous concernant votre demande ({montant}). N'hésitez pas à confirmer votre acompte afin que nous bloquions la date.</textarea>
       </div>
     </div>
 
-    <!-- Entonnoir -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-      <div class="bg-surface border border-white/10 rounded-2xl p-3"><div class="text-lg font-extrabold tabular-nums">14</div><div class="text-[11px] text-slate-400" data-fr="Nouveaux prospects" data-en="New leads"></div></div>
-      <div class="bg-surface border border-white/10 rounded-2xl p-3"><div class="text-lg font-extrabold tabular-nums">9</div><div class="text-[11px] text-slate-400" data-fr="Relancés" data-en="Followed up"></div></div>
-      <div class="bg-surface border border-white/10 rounded-2xl p-3"><div class="text-lg font-extrabold text-amber-300 tabular-nums">5</div><div class="text-[11px] text-slate-400" data-fr="Acompte demandé" data-en="Deposit requested"></div></div>
-      <div class="bg-surface border border-white/10 rounded-2xl p-3"><div class="text-lg font-extrabold text-emerald-300 tabular-nums">3</div><div class="text-[11px] text-slate-400" data-fr="Confirmés" data-en="Confirmed"></div></div>
+    <!-- ONGLET 5 : CATALOGUE -->
+    <div id="panel-catalog" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2">
+        <div class="text-xs text-indigo-400 font-semibold">Coaching / Prestation</div>
+        <h3 class="font-bold text-white text-sm">Accompagnement 4 semaines</h3>
+        <p class="text-xs text-slate-400">Prix : 600 • Acompte : 200</p>
+        <button onclick="quickFromCatalog('Accompagnement 4 semaines', 600, 200)" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-white brand-gradient cursor-pointer" data-fr="Créer un dossier" data-en="Create deal"></button>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2">
+        <div class="text-xs text-emerald-400 font-semibold">Freelance / Agence</div>
+        <h3 class="font-bold text-white text-sm">Pack Landing Page + Tunnel</h3>
+        <p class="text-xs text-slate-400">Prix : 950 • Acompte : 350</p>
+        <button onclick="quickFromCatalog('Pack Landing Page', 950, 350)" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-white brand-gradient cursor-pointer" data-fr="Créer un dossier" data-en="Create deal"></button>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2">
+        <div class="text-xs text-indigo-400 font-semibold">Grossiste / Lot</div>
+        <h3 class="font-bold text-white text-sm">Lot Standard 25 unités</h3>
+        <p class="text-xs text-slate-400">Prix : 1 200 • Acompte : 400</p>
+        <button onclick="quickFromCatalog('Lot 25 unités', 1200, 400)" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-white brand-gradient cursor-pointer" data-fr="Créer un dossier" data-en="Create deal"></button>
+      </div>
     </div>
 
-    <!-- Liste + activité -->
-    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
-      <div class="xl:col-span-2 space-y-3">
-        <h2 class="font-bold text-white text-sm" data-fr="Relances du jour" data-en="Today’s follow-ups"></h2>
-        <div id="dossier-list" class="space-y-3">
-          <div class="bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1"><div class="flex items-center gap-2"><span class="font-bold text-white text-sm">Claire Moreau</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-medium">WhatsApp</span><span class="text-xs font-semibold text-slate-300 tabular-nums">600 $</span></div>
-              <p class="text-xs text-slate-400" data-fr="Accompagnement 4 semaines • Envoi prévu aujourd’hui à 10:00" data-en="4-week coaching • Scheduled today at 10:00"></p></div>
-            <div class="flex items-center gap-2"><button onclick="markDone(this)" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer" data-fr="Envoyer WhatsApp" data-en="Send WhatsApp"></button><button onclick="markDone(this)" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">Stop</button></div>
+    <!-- ONGLET 6 : PARAMÈTRES -->
+    <div id="panel-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-4">
+        <h2 class="font-bold text-white text-base" data-fr="Horaires d’ouverture &amp; Devise" data-en="Business Hours &amp; Currency"></h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1" data-fr="Ouverture" data-en="Opening"></label>
+            <input id="set-open" type="time" value="08:30" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white tabular-nums" />
           </div>
-          <div class="bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1"><div class="flex items-center gap-2"><span class="font-bold text-white text-sm">Marc Dossou</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-medium">E-mail</span><span class="text-xs font-semibold text-slate-300 tabular-nums">1 200 $</span></div>
-              <p class="text-xs text-slate-400" data-fr="Lot 25 unités • Décalé à 08:30 (hors horaire nocturne)" data-en="25-unit batch • Shifted to 08:30 (outside night hours)"></p></div>
-            <div class="flex items-center gap-2"><button onclick="markDone(this)" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer" data-fr="Envoyer E-mail" data-en="Send Email"></button><button onclick="markDone(this)" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">Stop</button></div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1" data-fr="Fermeture" data-en="Closing"></label>
+            <input id="set-close" type="time" value="19:00" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white tabular-nums" />
           </div>
         </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1" data-fr="Devise principale" data-en="Primary currency"></label>
+          <select id="set-currency" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+          </select>
+        </div>
+        <button onclick="saveSettings()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer" data-fr="Enregistrer les réglages" data-en="Save settings"></button>
       </div>
-      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-3 h-fit">
-        <h2 class="font-bold text-white text-sm" data-fr="Activité récente" data-en="Recent activity"></h2>
-        <ul class="text-xs space-y-3">
-          <li class="flex gap-2"><span class="text-emerald-400">●</span><span class="text-slate-300" data-fr="Acompte de 300 $ reçu — Nadia L." data-en="$300 deposit received — Nadia L."></span></li>
-          <li class="flex gap-2"><span class="text-indigo-400">●</span><span class="text-slate-300" data-fr="E-mail envoyé à Paul A. à 09:12" data-en="Email sent to Paul A. at 09:12"></span></li>
-          <li class="flex gap-2"><span class="text-amber-400">●</span><span class="text-slate-300" data-fr="Relance décalée à 08:30 — Marc D." data-en="Follow-up shifted to 08:30 — Marc D."></span></li>
-          <li class="flex gap-2"><span class="text-emerald-400">●</span><span class="text-slate-300" data-fr="Nouveau rendez-vous confirmé — Sarah B." data-en="New booking confirmed — Sarah B."></span></li>
-        </ul>
-        <div class="text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3" data-fr="💡 Astuce : relancer dans les 24 h double vos chances d’obtenir l’acompte." data-en="💡 Tip: following up within 24h doubles your chance of getting the deposit."></div>
+
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-3">
+        <h2 class="font-bold text-white text-base" data-fr="Votre abonnement DealPulse" data-en="Your DealPulse subscription"></h2>
+        <div class="p-3.5 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-slate-400" data-fr="Formule actuelle" data-en="Current plan"></div>
+            <div id="current-plan-label" class="text-sm font-bold text-white">Starter — 19 $ / mois</div>
+          </div>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold" data-fr="Actif" data-en="Active"></span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-indigo-950/50 border border-indigo-500/30 space-y-2">
+          <div class="text-xs font-semibold text-indigo-300" data-fr="Offre de renouvellement : -5 % sur Pro" data-en="Renewal offer: 5% off Pro"></div>
+          <p class="text-xs text-slate-300" data-fr="Passez au palier Pro à 46,55 $ le 1er mois au lieu de 49 $." data-en="Upgrade to Pro at $46.55 for month 1 instead of $49."></p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openCheckout('pro')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer" data-fr="Payer Pro (-5 %)" data-en="Pay Pro (5% off)"></button>
+            <button onclick="upgradeToPro()" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-200 bg-white/10 hover:bg-white/15 cursor-pointer" data-fr="Simuler activation Pro" data-en="Simulate Pro activation"></button>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 </section>
 
-<!-- Modale -->
+<!-- Modale Ajout Rapide -->
 <div id="quick-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
   <div class="w-full max-w-md bg-surface border border-white/15 rounded-2xl p-6 space-y-4">
     <div class="flex items-center justify-between"><h2 class="font-bold text-white text-base" data-fr="Nouveau dossier rapide" data-en="Quick new deal"></h2><button onclick="closeModal()" class="text-slate-400 hover:text-white text-sm cursor-pointer">✕</button></div>
     <form onsubmit="addDossier(event)" class="space-y-3">
       <div><label class="block text-xs text-slate-300 mb-1" data-fr="Nom du contact" data-en="Contact name"></label><input id="m-name" type="text" required placeholder="Nadia Laurent" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" /></div>
-      <div class="grid grid-cols-2 gap-3">
-        <div><label class="block text-xs text-slate-300 mb-1" data-fr="Canal" data-en="Channel"></label><select id="m-channel" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white"><option value="WhatsApp">WhatsApp</option><option value="E-mail">E-mail</option></select></div>
-        <div><label class="block text-xs text-slate-300 mb-1" data-fr="Montant ($)" data-en="Amount ($)"></label><input id="m-amount" type="number" required value="350" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" /></div>
+      <div><label class="block text-xs text-slate-300 mb-1" data-fr="Offre / Objet" data-en="Offer / Subject"></label><input id="m-offer" type="text" placeholder="Ex. Accompagnement 4 semaines" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" /></div>
+      <div><label class="block text-xs text-slate-300 mb-1" data-fr="Téléphone (WA) ou E-mail" data-en="Phone (WA) or Email"></label><input id="m-target" type="text" placeholder="Ex. 22997000000 ou client@mail.com" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" /></div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <div><label class="block text-xs text-slate-300 mb-1" data-fr="Canal" data-en="Channel"></label><select id="m-channel" class="w-full px-2.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white"><option value="WhatsApp">WhatsApp</option><option value="E-mail">E-mail</option></select></div>
+        <div><label class="block text-xs text-slate-300 mb-1" data-fr="Total" data-en="Total"></label><input id="m-amount" type="number" required value="350" class="w-full px-2.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" /></div>
+        <div><label class="block text-xs text-slate-300 mb-1" data-fr="Acompte" data-en="Deposit"></label><input id="m-deposit" type="number" required value="150" class="w-full px-2.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" /></div>
       </div>
       <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold text-white brand-gradient cursor-pointer" data-fr="Ajouter &amp; programmer la relance" data-en="Add &amp; schedule follow-up"></button>
     </form>
@@ -357,70 +473,549 @@ details[open] .chev{transform:rotate(180deg)}
 </div>
 
 <script>
-const SCHEDULE={open:'08:30',close:'19:00'};
-let locale='fr',authMode='login';
-const T={
-  fr:{sub1:'Connectez-vous à votre espace',sub2:'Créez votre compte DealPulse',b1:'Se connecter',b2:'Créer mon compte',on:'Actif',off:'En veille',hello:'Bonjour,',
-      stop:'Stop',wa:'Envoyer WhatsApp',em:'Envoyer E-mail',
-      inW:h=>`Dans la fenêtre horaire • Envoi prévu à ${h}`,sh:h=>`Hors horaires • Décalé automatiquement à ${h}`},
-  en:{sub1:'Sign in to your workspace',sub2:'Create your DealPulse account',b1:'Sign in',b2:'Create account',on:'Active',off:'Standby',hello:'Hello,',
-      stop:'Stop',wa:'Send WhatsApp',em:'Send Email',
-      inW:h=>`Within sending window • Scheduled for ${h}`,sh:h=>`Outside hours • Automatically shifted to ${h}`}
+const SUPABASE_URL = 'https://trtntulsdgdifqcstqoo.supabase.co';[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRydG50dWxzZGdkaWZxY3N0cW9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTU4MjIsImV4cCI6MjExMjkzMTgyMn0.sDyZ5W4UUQAI5qk6FHjuIuOmvfvujXyIBKA-I8LwZ0s';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Remplace ces URLs par tes vrais liens de paiement (FedaPay, Flutterwave, etc.)
+const PAYMENT_LINKS = {
+  starter: 'https://checkout.fedapay.com/TON_LIEN_STARTER',
+  pro: 'https://checkout.fedapay.com/TON_LIEN_PRO',
+  business: 'https://checkout.fedapay.com/TON_LIEN_BUSINESS'
 };
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pm=h=>{const[a,b]=h.split(':').map(Number);return(a||0)*60+(b||0)};
-const fm=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-function evalSchedule(t){const o=pm(SCHEDULE.open),c=pm(SCHEDULE.close),x=pm(t);const active=x>=o&&x<=c;return{active,shifted:!active,eff:fm(active?x:o)}}
-function updateWindowStatus(){
-  const {active}=evalSchedule(document.getElementById('sim-time').value||'10:00');
-  document.getElementById('window-status-text').textContent=active?T[locale].on:T[locale].off;
-  document.getElementById('window-status-dot').className='w-1.5 h-1.5 rounded-full '+(active?'bg-emerald-400':'bg-amber-400');
-  document.getElementById('window-status-badge').className='inline-flex items-center gap-1.5 font-semibold '+(active?'text-emerald-400':'text-amber-300');
+
+const STORAGE_KEY = 'dealpulse_state_v2';
+const defaultState = {
+  locale: 'fr',
+  company: 'Atelier Horizon',
+  currency: 'USD',
+  open: '08:30',
+  close: '19:00',
+  plan: 'Starter — 19 $ / mois',
+  followups: [
+    { id: 1, name: 'Claire Moreau', offer: 'Accompagnement 4 semaines', target: '', channel: 'WhatsApp', total: 600, metaFr: 'Envoi prévu aujourd’hui à 10:00', metaEn: 'Scheduled today at 10:00', shifted: false },
+    { id: 2, name: 'Marc Dossou', offer: 'Lot 25 unités', target: '', channel: 'E-mail', total: 1200, metaFr: 'Décalé à 08:30 (hors horaire nocturne)', metaEn: 'Shifted to 08:30 (outside night hours)', shifted: true }
+  ],
+  deposits: [
+    { id: 101, name: 'Claire Moreau', offer: 'Accompagnement 4 semaines', total: 600, deposit: 200, paid: false, date: '18/12 • 14:00' },
+    { id: 102, name: 'Sarah Bernard', offer: 'Audit stratégique', total: 500, deposit: 250, paid: false, date: '19/12 • 10:30' }
+  ],
+  cash: [
+    { id: 201, label: 'Acompte Nadia L.', type: 'in', amount: 300 },
+    { id: 202, label: 'Solde client Paul A.', type: 'in', amount: 1550 },
+    { id: 203, label: 'Coûts directs / Fournisseurs', type: 'cost', amount: 730 }
+  ],
+  activities: [
+    { color: 'text-emerald-400', fr: 'Acompte de 300 $ reçu — Nadia L.', en: '$300 deposit received — Nadia L.' },
+    { color: 'text-indigo-400', fr: 'E-mail envoyé à Paul A. à 09:12', en: 'Email sent to Paul A. at 09:12' },
+    { color: 'text-amber-400', fr: 'Relance décalée à 08:30 — Marc D.', en: 'Follow-up shifted to 08:30 — Marc D.' }
+  ]
+};
+
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultState);
+let currentUser = null;
+let authMode = 'login';
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
-function setLocale(l){
-  locale=l;document.documentElement.lang=l;
-  document.querySelectorAll('[data-fr]').forEach(el=>{const v=el.getAttribute('data-'+l);if(el.hasAttribute('data-html'))el.innerHTML=v;else el.innerHTML=v});
-  const on='px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-600 text-white cursor-pointer',offc='px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer';
-  document.getElementById('lang-fr').className=l==='fr'?on:offc;
-  document.getElementById('lang-en').className=l==='en'?on:offc;
-  document.getElementById('greet').textContent=T[l].hello;
-  refreshAuth();updateWindowStatus();
+
+function setSyncBadge(connected) {
+  const dot = document.getElementById('sync-dot');
+  const lbl = document.getElementById('sync-label');
+  if (connected) {
+    dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+    lbl.setAttribute('data-fr', 'DealPulse • Connecté Supabase');
+    lbl.setAttribute('data-en', 'DealPulse • Supabase synced');
+  } else {
+    dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+    lbl.setAttribute('data-fr', 'DealPulse • Mode local');
+    lbl.setAttribute('data-en', 'DealPulse • Local mode');
+  }
+  lbl.textContent = lbl.getAttribute('data-' + state.locale);
 }
-function switchView(v,mode){
-  ['landing','auth','app'].forEach(x=>{
-    document.getElementById('view-'+x).classList.toggle('hidden',x!==v);
-    document.getElementById('tab-'+x).className=x===v?'px-3 py-1.5 rounded-lg font-medium bg-white/10 text-white cursor-pointer':'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer';
+
+function showAuthMessage(msg, isError = false) {
+  const box = document.getElementById('auth-feedback');
+  box.textContent = msg;
+  box.className = 'text-xs rounded-xl p-3 border ' + (isError
+    ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+    : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300');
+  box.classList.remove('hidden');
+}
+
+const T = {
+  fr: {
+    sub1: 'Connectez-vous à votre espace', sub2: 'Créez votre compte DealPulse',
+    b1: 'Se connecter', b2: 'Créer mon compte', on: 'Actif', off: 'En veille', hello: 'Bonjour,',
+    stop: 'Stop', wa: 'Envoyer WhatsApp', em: 'Envoyer E-mail',
+    collectBtn: 'Encaisser acompte', paidTag: 'Acompte encaissé',
+    windowNote: (o, c) => `Les relances programmées hors plage (${o} – ${c}) sont automatiquement ajustées à l’ouverture.`,
+    inW: h => `Dans la fenêtre horaire • Envoi prévu à ${h}`,
+    shBefore: h => `Avant ouverture • Décalé aujourd’hui à ${h}`,
+    shAfter: h => `Après fermeture • Décalé demain à ${h}`
+  },
+  en: {
+    sub1: 'Sign in to your workspace', sub2: 'Create your DealPulse account',
+    b1: 'Sign in', b2: 'Create account', on: 'Active', off: 'Standby', hello: 'Hello,',
+    stop: 'Stop', wa: 'Send WhatsApp', em: 'Send Email',
+    collectBtn: 'Collect deposit', paidTag: 'Deposit paid',
+    windowNote: (o, c) => `Follow-ups scheduled outside (${o} – ${c}) automatically shift to opening hours.`,
+    inW: h => `Within sending window • Scheduled for ${h}`,
+    shBefore: h => `Before opening • Shifted today to ${h}`,
+    shAfter: h => `After closing • Shifted tomorrow to ${h}`
+  }
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pm = h => { const [a, b] = h.split(':').map(Number); return (a || 0) * 60 + (b || 0); };
+const fmtMoney = n => {
+  const sym = state.currency === 'EUR' ? '€' : '$';
+  return `${Number(n).toLocaleString('fr-FR')} ${sym}`;
+};
+
+function evalSchedule(t) {
+  const o = pm(state.open), c = pm(state.close), x = pm(t);
+  if (x < o) return { active: false, shifted: true, when: 'before', eff: state.open };
+  if (x > c) return { active: false, shifted: true, when: 'after', eff: state.open };
+  return { active: true, shifted: false, when: 'ok', eff: t };
+}
+
+function updateWindowStatus() {
+  const { active } = evalSchedule(document.getElementById('sim-time').value || '10:00');
+  document.getElementById('window-status-text').textContent = active ? T[state.locale].on : T[state.locale].off;
+  document.getElementById('window-status-dot').className = 'w-1.5 h-1.5 rounded-full ' + (active ? 'bg-emerald-400' : 'bg-amber-400');
+  document.getElementById('window-status-badge').className = 'inline-flex items-center gap-1.5 font-semibold ' + (active ? 'text-emerald-400' : 'text-amber-300');
+}
+
+function buildMessage(item) {
+  const tplId = item.channel === 'WhatsApp' ? 'tpl-wa' : 'tpl-em';
+  const rawTpl = document.getElementById(tplId)?.value || '';
+  return rawTpl
+    .replaceAll('{nom}', item.name)
+    .replaceAll('{montant}', fmtMoney(item.total));
+}
+
+function launchChannelLink(item) {
+  const text = buildMessage(item);
+  const target = (item.target || '').trim();
+
+  if (item.channel === 'WhatsApp') {
+    const cleanPhone = target.replace(/[^\d]/g, '');
+    const url = cleanPhone
+      ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
+      : `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  } else {
+    const subject = encodeURIComponent(`DealPulse — ${item.offer || item.name}`);
+    const body = encodeURIComponent(text);
+    window.location.href = `mailto:${encodeURIComponent(target)}?subject=${subject}&body=${body}`;
+  }
+}
+
+function openCheckout(tier) {
+  const rawUrl = PAYMENT_LINKS[tier];
+  if (!rawUrl || rawUrl.includes('TON_LIEN_')) {
+    alert(
+      state.locale === 'fr'
+        ? 'Ajoute d’abord tes liens de paiement réels dans PAYMENT_LINKS.'
+        : 'Add your real payment links in PAYMENT_LINKS first.'
+    );
+    return;
+  }
+  const url = new URL(rawUrl);
+  if (currentUser?.email) url.searchParams.set('email', currentUser.email);
+  if (currentUser?.id) url.searchParams.set('user_id', currentUser.id);
+  window.open(url.toString(), '_blank', 'noopener,noreferrer');
+}
+
+function renderAll() {
+  const l = state.locale;
+  document.getElementById('header-company-name').textContent = state.company;
+  document.getElementById('sidebar-workspace-meta').textContent = `${state.company} • ${state.currency}`;
+  document.getElementById('sidebar-window-hours').textContent = `${state.open} – ${state.close}`;
+  document.getElementById('header-window-note').textContent = T[l].windowNote(state.open, state.close);
+  document.getElementById('current-plan-label').textContent = state.plan;
+
+  document.getElementById('kpi-followups').textContent = state.followups.length;
+  document.getElementById('nav-followup-count').textContent = state.followups.length;
+
+  const unpaid = state.deposits.filter(d => !d.paid);
+  const pendingSum = unpaid.reduce((acc, d) => acc + Number(d.deposit), 0);
+  document.getElementById('kpi-pending-deposits').textContent = fmtMoney(pendingSum);
+  document.getElementById('kpi-pending-count').textContent = `${unpaid.length} ${l === 'fr' ? 'dossiers' : 'deals'}`;
+  document.getElementById('nav-deposit-count').textContent = unpaid.length;
+
+  const totalIn = state.cash.filter(c => c.type === 'in').reduce((a, b) => a + Number(b.amount), 0);
+  const totalCost = state.cash.filter(c => c.type === 'cost').reduce((a, b) => a + Number(b.amount), 0);
+  const margin = totalIn - totalCost;
+  const rate = totalIn > 0 ? Math.round((margin / totalIn) * 100) : 0;
+
+  document.getElementById('kpi-collected').textContent = fmtMoney(totalIn);
+  document.getElementById('chart-total-label').textContent = fmtMoney(totalIn);
+  document.getElementById('kpi-margin').textContent = (margin >= 0 ? '+' : '') + fmtMoney(margin);
+  document.getElementById('kpi-margin-rate').textContent = `${rate} %`;
+
+  document.getElementById('dossier-list').innerHTML = state.followups.map(item => {
+    const wa = item.channel === 'WhatsApp';
+    const meta = l === 'fr' ? item.metaFr : item.metaEn;
+    return `
+      <div class="bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-bold text-white text-sm">${esc(item.name)}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${wa ? 'bg-emerald-500/15 text-emerald-300' : 'bg-indigo-500/20 text-indigo-300'} font-medium">${esc(item.channel)}</span>
+            <span class="text-xs font-semibold text-slate-300 tabular-nums">${fmtMoney(item.total)}</span>
+            ${item.target ? `<span class="text-[11px] text-slate-400">• ${esc(item.target)}</span>` : ''}
+          </div>
+          <p class="text-xs ${item.shifted ? 'text-amber-300' : 'text-slate-400'}">${esc(item.offer)} • ${esc(meta)}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="completeFollowup('${item.id}', true)" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white ${wa ? 'brand-gradient' : 'bg-indigo-600 hover:bg-indigo-500'} cursor-pointer">${wa ? T[l].wa : T[l].em}</button>
+          <button onclick="completeFollowup('${item.id}', false)" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">${T[l].stop}</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('deposits-list').innerHTML = state.deposits.map(dep => `
+    <div class="bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-white text-sm">${esc(dep.name)}</span>
+          <span class="text-xs text-slate-400">• ${esc(dep.date)}</span>
+        </div>
+        <p class="text-xs text-slate-400">${esc(dep.offer)} • Total : <span class="text-white font-semibold">${fmtMoney(dep.total)}</span> • Acompte : <span class="text-amber-300 font-semibold">${fmtMoney(dep.deposit)}</span></p>
+      </div>
+      <div>
+        ${dep.paid
+          ? `<span class="text-xs px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 font-semibold">✓ ${T[l].paidTag}</span>`
+          : `<button onclick="collectDeposit('${dep.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer">${T[l].collectBtn} (${fmtMoney(dep.deposit)})</button>`}
+      </div>
+    </div>`).join('');
+
+  document.getElementById('cash-ledger').innerHTML = state.cash.map(c => `
+    <div class="bg-surface border border-white/10 rounded-xl p-3.5 flex items-center justify-between text-xs">
+      <span class="text-slate-200 font-medium">${esc(c.label)}</span>
+      <span class="font-bold tabular-nums ${c.type === 'in' ? 'text-emerald-400' : 'text-rose-400'}">${c.type === 'in' ? '+' : '-'}${fmtMoney(c.amount)}</span>
+    </div>`).join('');
+
+  document.getElementById('activity-feed').innerHTML = state.activities.slice(0, 6).map(a => `
+    <li class="flex gap-2"><span class="${a.color}">●</span><span class="text-slate-300">${esc(l === 'fr' ? a.fr : a.en)}</span></li>`).join('');
+}
+
+async function syncProfileToSupabase() {
+  if (!currentUser) return;
+  await sb.from('profiles').upsert({
+    id: currentUser.id,
+    company_name: state.company,
+    locale: state.locale,
+    currency: state.currency,
+    opening_time: state.open,
+    closing_time: state.close,
+    updated_at: new Date().toISOString()
   });
-  if(v==='auth'&&mode)setAuthMode(mode);
-  window.scrollTo(0,0);
 }
-function refreshAuth(){
-  const s=authMode==='signup',d=T[locale];
-  document.getElementById('field-company').classList.toggle('hidden',!s);
-  document.getElementById('auth-perks').classList.toggle('hidden',!s);
-  document.getElementById('auth-subtitle').textContent=s?d.sub2:d.sub1;
-  document.getElementById('auth-submit-btn').textContent=s?d.b2:d.b1;
-  document.getElementById('btn-mode-login').className='py-2 rounded-lg cursor-pointer '+(!s?'bg-surfaceElev text-white':'text-slate-400 hover:text-white');
-  document.getElementById('btn-mode-signup').className='py-2 rounded-lg cursor-pointer '+(s?'bg-surfaceElev text-white':'text-slate-400 hover:text-white');
+
+async function loadCloudDataForUser(user) {
+  currentUser = user;
+  setSyncBadge(true);
+  const { data: prof } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+  if (prof) {
+    state.company = prof.company_name || state.company;
+    state.currency = prof.currency || state.currency;
+    state.open = prof.opening_time || state.open;
+    state.close = prof.closing_time || state.close;
+    if (prof.locale && prof.locale !== state.locale) {
+      state.locale = prof.locale;
+    }
+  }
+  const { data: sub } = await sb.from('subscriptions').select('*').eq('user_id', user.id).maybeSingle();
+  if (sub && sub.plan_tier === 'pro') {
+    state.plan = sub.discount_percent > 0 ? 'Pro — 46,55 $ (-5 %)' : 'Pro — 49 $ / mois';
+  }
+  document.getElementById('set-open').value = state.open;
+  document.getElementById('set-close').value = state.close;
+  document.getElementById('set-currency').value = state.currency;
+  setLocale(state.locale);
 }
-function setAuthMode(m){authMode=m;refreshAuth()}
-function handleAuthSubmit(e){e.preventDefault();switchView('app')}
-function openModal(){document.getElementById('quick-modal').classList.remove('hidden')}
-function closeModal(){document.getElementById('quick-modal').classList.add('hidden')}
-function bump(n){const k=document.getElementById('kpi-followups');const v=Math.max(0,Number(k.textContent)+n);k.textContent=v;document.getElementById('nav-followup-count').textContent=v}
-function addDossier(e){
-  e.preventDefault();const d=T[locale];
-  const name=esc(document.getElementById('m-name').value.trim()),ch=document.getElementById('m-channel').value,amt=esc(document.getElementById('m-amount').value);
-  const s=evalSchedule(document.getElementById('sim-time').value||'10:00');
-  const wa=ch==='WhatsApp';
-  const card=document.createElement('div');
-  card.className='bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-  card.innerHTML=`<div class="space-y-1"><div class="flex items-center gap-2"><span class="font-bold text-white text-sm">${name}</span><span class="text-[11px] px-2 py-0.5 rounded-full ${wa?'bg-emerald-500/15 text-emerald-300':'bg-indigo-500/20 text-indigo-300'} font-medium">${ch}</span><span class="text-xs font-semibold text-slate-300 tabular-nums">${amt} $</span></div><p class="text-xs ${s.shifted?'text-amber-300':'text-slate-400'}">${s.shifted?d.sh(s.eff):d.inW(s.eff)}</p></div><div class="flex items-center gap-2"><button onclick="markDone(this)" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer">${wa?d.wa:d.em}</button><button onclick="markDone(this)" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">${d.stop}</button></div>`;
-  document.getElementById('dossier-list').prepend(card);
-  bump(1);document.getElementById('m-name').value='';closeModal();
+
+async function handleAuthSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  const company = document.getElementById('auth-company').value.trim() || 'Atelier Horizon';
+
+  if (authMode === 'signup') {
+    const { data, error } = await sb.auth.signUp({
+      email,
+      password,
+      options: { data: { company_name: company, locale: state.locale } }
+    });
+    if (error) return showAuthMessage(error.message, true);
+    state.company = company;
+    saveState();
+    if (data.session) {
+      await loadCloudDataForUser(data.user);
+      switchView('app');
+    } else {
+      showAuthMessage(
+        state.locale === 'fr'
+          ? 'Compte créé. Vérifiez votre boîte e-mail pour confirmer puis connectez-vous.'
+          : 'Account created. Check your email to confirm, then sign in.',
+        false
+      );
+    }
+  } else {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) return showAuthMessage(error.message, true);
+    await loadCloudDataForUser(data.user);
+    switchView('app');
+  }
 }
-function markDone(b){const c=b.closest('.rounded-2xl');if(c){c.remove();bump(-1)}}
-setLocale('fr');setAuthMode('login');
+
+async function handleSignOut() {
+  await sb.auth.signOut();
+  currentUser = null;
+  setSyncBadge(false);
+  switchView('auth');
+}
+
+function setLocale(l) {
+  state.locale = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    const v = el.getAttribute('data-' + l);
+    if (el.hasAttribute('data-html')) el.innerHTML = v;
+    else el.innerHTML = v;
+  });
+  const on = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-600 text-white cursor-pointer';
+  const offc = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer';
+  document.getElementById('lang-fr').className = l === 'fr' ? on : offc;
+  document.getElementById('lang-en').className = l === 'en' ? on : offc;
+  document.getElementById('greet').textContent = T[l].hello;
+  setSyncBadge(Boolean(currentUser));
+  refreshAuth();
+  updateWindowStatus();
+  renderAll();
+  saveState();
+  syncProfileToSupabase();
+}
+
+function switchView(v, mode) {
+  ['landing', 'auth', 'app'].forEach(x => {
+    document.getElementById('view-' + x).classList.toggle('hidden', x !== v);
+    document.getElementById('tab-' + x).className = x === v
+      ? 'px-3 py-1.5 rounded-lg font-medium bg-white/10 text-white cursor-pointer'
+      : 'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer';
+  });
+  if (v === 'auth' && mode) setAuthMode(mode);
+  window.scrollTo(0, 0);
+}
+
+function switchAppTab(tab) {
+  ['leads', 'deposits', 'margins', 'messaging', 'catalog', 'settings'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const btn = document.getElementById('nav-btn-' + t);
+    if (btn) {
+      btn.className = t === tab
+        ? 'w-full text-left px-3 py-2 rounded-xl bg-white/10 text-white font-semibold flex items-center justify-between cursor-pointer'
+        : 'w-full text-left px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition flex items-center justify-between cursor-pointer';
+    }
+  });
+}
+
+function refreshAuth() {
+  const s = authMode === 'signup', d = T[state.locale];
+  document.getElementById('field-company').classList.toggle('hidden', !s);
+  document.getElementById('auth-perks').classList.toggle('hidden', !s);
+  document.getElementById('auth-subtitle').textContent = s ? d.sub2 : d.sub1;
+  document.getElementById('auth-submit-btn').textContent = s ? d.b2 : d.b1;
+  document.getElementById('btn-mode-login').className = 'py-2 rounded-lg cursor-pointer ' + (!s ? 'bg-surfaceElev text-white' : 'text-slate-400 hover:text-white');
+  document.getElementById('btn-mode-signup').className = 'py-2 rounded-lg cursor-pointer ' + (s ? 'bg-surfaceElev text-white' : 'text-slate-400 hover:text-white');
+}
+
+function setAuthMode(m) {
+  authMode = m;
+  document.getElementById('auth-feedback').classList.add('hidden');
+  refreshAuth();
+}
+
+function openModal() { document.getElementById('quick-modal').classList.remove('hidden'); }
+function closeModal() { document.getElementById('quick-modal').classList.add('hidden'); }
+
+function quickFromCatalog(offer, total, deposit) {
+  document.getElementById('m-offer').value = offer;
+  document.getElementById('m-amount').value = total;
+  document.getElementById('m-deposit').value = deposit;
+  openModal();
+}
+
+async function addDossier(e) {
+  e.preventDefault();
+  const name = document.getElementById('m-name').value.trim();
+  const offer = document.getElementById('m-offer').value.trim() || 'Prestation / Offre';
+  const target = document.getElementById('m-target').value.trim() || '';
+  const channel = document.getElementById('m-channel').value;
+  const total = Number(document.getElementById('m-amount').value) || 0;
+  const deposit = Number(document.getElementById('m-deposit').value) || 0;
+  const s = evalSchedule(document.getElementById('sim-time').value || '10:00');
+
+  const metaFr = !s.shifted ? T.fr.inW(s.eff) : (s.when === 'before' ? T.fr.shBefore(s.eff) : T.fr.shAfter(s.eff));
+  const metaEn = !s.shifted ? T.en.inW(s.eff) : (s.when === 'before' ? T.en.shBefore(s.eff) : T.en.shAfter(s.eff));
+
+  const newFollowup = { id: Date.now(), name, offer, target, channel, total, metaFr, metaEn, shifted: s.shifted };
+  state.followups.unshift(newFollowup);
+
+  if (deposit > 0) {
+    state.deposits.unshift({ id: Date.now() + 1, name, offer, total, deposit, paid: false, date: 'À confirmer' });
+  }
+  state.activities.unshift({
+    color: 'text-indigo-400',
+    fr: `Nouveau dossier ajouté — ${name} (${fmtMoney(total)})`,
+    en: `New deal added — ${name} (${fmtMoney(total)})`
+  });
+
+  if (currentUser) {
+    await sb.from('deals').insert({
+      user_id: currentUser.id,
+      contact_name: name,
+      offer_title: offer,
+      channel,
+      total_amount: total,
+      deposit_amount: deposit
+    });
+    await sb.from('followups').insert({
+      user_id: currentUser.id,
+      contact_name: name,
+      offer_title: offer,
+      channel,
+      amount: total,
+      shifted: s.shifted
+    });
+    if (deposit > 0) {
+      await sb.from('appointments_deposits').insert({
+        user_id: currentUser.id,
+        contact_name: name,
+        offer_title: offer,
+        total_amount: total,
+        deposit_amount: deposit,
+        paid: false
+      });
+    }
+  }
+
+  document.getElementById('m-name').value = '';
+  document.getElementById('m-target').value = '';
+  saveState();
+  renderAll();
+  closeModal();
+}
+
+function completeFollowup(id, sent) {
+  const item = state.followups.find(f => String(f.id) === String(id));
+  if (item && sent) {
+    const simTime = document.getElementById('sim-time')?.value || '10:00';
+    const sched = evalSchedule(simTime);
+    if (!sched.active) {
+      const msg = state.locale === 'fr'
+        ? `Hors fenêtre horaire (${state.open} – ${state.close}). Décalage prévu à ${sched.eff}. Ouvrir quand même ?`
+        : `Outside business hours (${state.open} – ${state.close}). Shifted to ${sched.eff}. Open anyway?`;
+      if (!confirm(msg)) return;
+    }
+    launchChannelLink(item);
+    state.activities.unshift({
+      color: 'text-emerald-400',
+      fr: `${item.channel} ouvert pour ${item.name}`,
+      en: `${item.channel} opened for ${item.name}`
+    });
+  }
+  state.followups = state.followups.filter(f => String(f.id) !== String(id));
+  saveState();
+  renderAll();
+}
+
+async function collectDeposit(id) {
+  const dep = state.deposits.find(d => String(d.id) === String(id));
+  if (!dep || dep.paid) return;
+  dep.paid = true;
+  state.cash.unshift({ id: Date.now(), label: `Acompte ${dep.name}`, type: 'in', amount: dep.deposit });
+  state.activities.unshift({
+    color: 'text-emerald-400',
+    fr: `Acompte de ${fmtMoney(dep.deposit)} encaissé — ${dep.name}`,
+    en: `${fmtMoney(dep.deposit)} deposit collected — ${dep.name}`
+  });
+  if (currentUser) {
+    await sb.from('cash_entries').insert({
+      user_id: currentUser.id,
+      label: `Acompte ${dep.name}`,
+      entry_type: 'in',
+      amount: dep.deposit
+    });
+  }
+  saveState();
+  renderAll();
+}
+
+async function addCashEntry(e) {
+  e.preventDefault();
+  const label = document.getElementById('cash-label').value.trim();
+  const type = document.getElementById('cash-type').value;
+  const amount = Number(document.getElementById('cash-amount').value) || 0;
+  state.cash.unshift({ id: Date.now(), label, type, amount });
+  if (currentUser) {
+    await sb.from('cash_entries').insert({
+      user_id: currentUser.id,
+      label,
+      entry_type: type,
+      amount
+    });
+  }
+  document.getElementById('cash-label').value = '';
+  document.getElementById('cash-amount').value = '';
+  saveState();
+  renderAll();
+}
+
+function copyTemplate(id) {
+  navigator.clipboard?.writeText(document.getElementById(id).value);
+}
+
+async function saveSettings() {
+  state.open = document.getElementById('set-open').value || '08:30';
+  state.close = document.getElementById('set-close').value || '19:00';
+  state.currency = document.getElementById('set-currency').value || 'USD';
+  saveState();
+  updateWindowStatus();
+  renderAll();
+  await syncProfileToSupabase();
+}
+
+async function upgradeToPro() {
+  state.plan = 'Pro — 46,55 $ (-5 %)';
+  if (currentUser) {
+    await sb.from('subscriptions').upsert({
+      user_id: currentUser.id,
+      plan_tier: 'pro',
+      discount_percent: 5,
+      status: 'active',
+      updated_at: new Date().toISOString()
+    });
+  }
+  saveState();
+  renderAll();
+}
+
+document.getElementById('set-open').value = state.open;
+document.getElementById('set-close').value = state.close;
+document.getElementById('set-currency').value = state.currency;
+setLocale(state.locale);
+setAuthMode('login');
+
+sb.auth.getSession().then(({ data }) => {
+  if (data?.session?.user) {
+    loadCloudDataForUser(data.session.user);
+  }
+});
 </script>
 </body>
 </html>
