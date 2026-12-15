@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>DealPulse — Aperçu Interface</title>
+<meta name="claude:search" content="DealPulse is a bilingual French/English SaaS preview for sales follow-up automation. Visitors browse a landing page, a sign-in screen and a dark dashboard with leads, deposits, margins and WhatsApp/email reminders sent within business hours. Similar to a lightweight CRM." />
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{colors:{obsidian:'#07090F',surface:'#111726',surfaceElev:'#161F33'}}}}
+</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#07090F}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+.brand-gradient{background:linear-gradient(135deg,#4F46E5 0%,#6366F1 48%,#10B981 100%)}
+.brand-gradient-text{background:linear-gradient(135deg,#818CF8 0%,#34D399 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.glow{background:radial-gradient(60% 50% at 50% 0%,rgba(99,102,241,.22),transparent 70%)}
+.bar{transition:height .4s}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+</style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-emerald-300">
+
+<!-- Barre d’aperçu -->
+<div class="sticky top-0 z-50 bg-black/90 backdrop-blur border-b border-white/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+  <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span class="font-semibold text-slate-300" data-fr="Aperçu interactif DealPulse" data-en="DealPulse Interactive Preview"></span></div>
+  <div class="flex flex-wrap items-center gap-2">
+    <div class="flex items-center gap-1">
+      <button onclick="switchView('landing')" id="tab-landing" class="px-3 py-1.5 rounded-lg font-medium bg-white/10 text-white cursor-pointer" data-fr="1. Accueil" data-en="1. Landing"></button>
+      <button onclick="switchView('auth')" id="tab-auth" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer" data-fr="2. Connexion" data-en="2. Sign in"></button>
+      <button onclick="switchView('app')" id="tab-app" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer" data-fr="3. Espace DealPulse" data-en="3. Workspace"></button>
+    </div>
+    <div class="flex items-center bg-surface border border-white/10 rounded-lg p-0.5">
+      <button onclick="setLocale('fr')" id="lang-fr" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer">FR</button>
+      <button onclick="setLocale('en')" id="lang-en" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ VUE 1 : ACCUEIL ============ -->
+<section id="view-landing" class="min-h-screen bg-obsidian">
+  <div class="glow">
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-surface border border-white/10 flex items-center justify-center shadow-lg shadow-indigo-950/50">
+        <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="pg1" x1="0" y1="28" x2="30" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><path d="M3 19H8L11 12L15 25L19 6L23 20L28 9M23 9H28V14" stroke="url(#pg1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="font-bold text-lg tracking-tight text-white leading-none">Deal<span class="brand-gradient-text">Pulse</span></div>
+        <div class="text-[10px] tracking-widest uppercase text-slate-400 mt-1">Sales &amp; Follow-Up Automation</div>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+      <a href="#features" class="hover:text-white transition" data-fr="Fonctionnalités" data-en="Features"></a>
+      <a href="#how" class="hover:text-white transition" data-fr="Comment ça marche" data-en="How it works"></a>
+      <a href="#profiles" class="hover:text-white transition" data-fr="Profils" data-en="Profiles"></a>
+      <a href="#pricing" class="hover:text-white transition" data-fr="Tarifs" data-en="Pricing"></a>
+      <a href="#faq" class="hover:text-white transition">FAQ</a>
+    </nav>
+    <div class="flex items-center gap-2.5">
+      <button onclick="switchView('auth')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 hover:bg-white/5 border border-white/10 transition cursor-pointer" data-fr="Connexion" data-en="Log in"></button>
+      <button onclick="switchView('auth','signup')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white brand-gradient hover:opacity-95 shadow-lg shadow-indigo-600/20 transition cursor-pointer" data-fr="Créer mon compte" data-en="Create account"></button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-10 text-center space-y-6">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-white/10 text-xs text-slate-300">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span data-fr="E-mail &amp; WhatsApp • Horaires d’ouverture respectés • USD &amp; EUR" data-en="Email &amp; WhatsApp • Business hours respected • USD &amp; EUR" data-html></span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight max-w-3xl mx-auto">
+      <span data-fr="Transformez vos prospects en acomptes et suivez votre" data-en="Turn leads into deposits and track your"></span>
+      <span class="brand-gradient-text" data-fr="marge nette" data-en="net margin"></span>.
+    </h1>
+    <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed" data-fr="Un seul espace fluide pour gérer vos prospects, sécuriser vos acomptes, envoyer vos relances E-mail et WhatsApp dans vos heures d’ouverture et piloter votre rentabilité réelle." data-en="One clean workspace to manage leads, secure deposits, send Email &amp; WhatsApp follow-ups within your business hours and monitor real profitability."></p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+      <button onclick="switchView('auth','signup')" class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-white brand-gradient hover:opacity-95 shadow-lg shadow-indigo-600/25 transition cursor-pointer" data-fr="Créer mon compte gratuitement" data-en="Create your free account"></button>
+      <button onclick="switchView('app')" class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-slate-200 bg-surface hover:bg-surfaceElev border border-white/10 transition cursor-pointer" data-fr="Explorer l’espace DealPulse" data-en="Explore the workspace"></button>
+    </div>
+    <p class="text-[11px] text-slate-500" data-fr="Sans carte bancaire • Essai de 14 jours • Annulation en un clic" data-en="No credit card • 14-day trial • Cancel in one click"></p>
+  </div>
+
+  <!-- Aperçu produit -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+    <div class="bg-surface border border-white/10 rounded-2xl p-4 shadow-2xl shadow-indigo-950/40 space-y-3">
+      <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400/70"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/70"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400/70"></span></div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+        <div class="bg-obsidian/70 border border-white/10 rounded-xl p-3"><div class="text-[11px] text-slate-400" data-fr="À relancer" data-en="To follow up"></div><div class="text-xl font-extrabold tabular-nums">12</div></div>
+        <div class="bg-obsidian/70 border border-white/10 rounded-xl p-3"><div class="text-[11px] text-slate-400" data-fr="Acomptes en attente" data-en="Pending deposits"></div><div class="text-xl font-extrabold text-amber-300 tabular-nums">2 450 $</div></div>
+        <div class="bg-obsidian/70 border border-white/10 rounded-xl p-3"><div class="text-[11px] text-slate-400" data-fr="Encaissé" data-en="Collected"></div><div class="text-xl font-extrabold tabular-nums">8 900 $</div></div>
+        <div class="bg-obsidian/70 border border-white/10 rounded-xl p-3"><div class="text-[11px] text-slate-400" data-fr="Marge nette" data-en="Net margin"></div><div class="text-xl font-extrabold brand-gradient-text tabular-nums">+5 320 $</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Chiffres clés -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+    <div class="bg-surface border border-white/10 rounded-2xl p-5"><div class="text-2xl font-extrabold brand-gradient-text tabular-nums">+38 %</div><div class="text-xs text-slate-400 mt-1" data-fr="d’acomptes encaissés en plus" data-en="more deposits collected"></div></div>
+    <div class="bg-surface border border-white/10 rounded-2xl p-5"><div class="text-2xl font-extrabold brand-gradient-text tabular-nums">5 h</div><div class="text-xs text-slate-400 mt-1" data-fr="gagnées chaque semaine" data-en="saved every week"></div></div>
+    <div class="bg-surface border border-white/10 rounded-2xl p-5"><div class="text-2xl font-extrabold brand-gradient-text tabular-nums">2 400+</div><div class="text-xs text-slate-400 mt-1" data-fr="professionnels actifs" data-en="active professionals"></div></div>
+    <div class="bg-surface border border-white/10 rounded-2xl p-5"><div class="text-2xl font-extrabold brand-gradient-text tabular-nums">98 %</div><div class="text-xs text-slate-400 mt-1" data-fr="messages livrés dans les horaires" data-en="messages sent within hours"></div></div>
+  </div>
+
+  <!-- Comment ça marche -->
+  <div id="how" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+    <div class="text-center mb-8 space-y-2">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-fr="Prêt en 3 étapes" data-en="Ready in 3 steps"></h2>
+      <p class="text-sm text-slate-400" data-fr="De la première prise de contact à la marge nette, sans friction." data-en="From first contact to net margin, with zero friction."></p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-2"><div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center font-bold">1</div><h3 class="font-bold text-white" data-fr="Ajoutez vos dossiers" data-en="Add your deals"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Saisissez un prospect en 10 secondes : contact, canal, montant. Importez aussi vos listes en CSV." data-en="Add a lead in 10 seconds: contact, channel, amount. You can also import lists from CSV."></p></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-2"><div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center font-bold">2</div><h3 class="font-bold text-white" data-fr="Programmez vos relances" data-en="Schedule follow-ups"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Choisissez vos horaires. Tout message hors plage est décalé automatiquement à l’ouverture." data-en="Set your hours. Any message outside the window is automatically shifted to opening time."></p></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-2"><div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center font-bold">3</div><h3 class="font-bold text-white" data-fr="Encaissez et pilotez" data-en="Get paid and steer"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Suivez acomptes, soldes, coûts directs et marge nette en temps réel, dans votre devise." data-en="Track deposits, balances, direct costs and net margin in real time, in your currency."></p></div>
+    </div>
+  </div>
+
+  <!-- Fonctionnalités -->
+  <div id="features" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+    <div class="text-center mb-8 space-y-2">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-fr="Tout ce qu’il faut pour ne plus perdre un deal" data-en="Everything you need to never lose a deal"></h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left">
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xl">💬</div><h3 class="font-bold text-white text-sm" data-fr="Relances WhatsApp &amp; E-mail" data-en="WhatsApp &amp; Email follow-ups"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Modèles de messages prêts à l’emploi, personnalisés avec le nom et le montant." data-en="Ready-made message templates, personalised with name and amount."></p></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xl">🕗</div><h3 class="font-bold text-white text-sm" data-fr="Fenêtre d’envoi intelligente" data-en="Smart sending window"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Plus de message à 2 h du matin : vos clients ne sont contactés que pendant vos horaires." data-en="No more 2 a.m. messages: customers are only contacted during your hours."></p></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xl">💰</div><h3 class="font-bold text-white text-sm" data-fr="Acomptes &amp; soldes" data-en="Deposits &amp; balances"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Sachez qui a payé, qui doit encore un solde et quand relancer." data-en="Know who has paid, who still owes a balance and when to chase."></p></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xl">📈</div><h3 class="font-bold text-white text-sm" data-fr="Marge nette en direct" data-en="Live net margin"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Déduisez vos coûts directs et voyez votre vraie rentabilité par dossier." data-en="Deduct direct costs and see true profitability per deal."></p></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xl">🌍</div><h3 class="font-bold text-white text-sm" data-fr="Multi-devises USD / EUR" data-en="Multi-currency USD / EUR"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Travaillez avec des clients internationaux sans calculs manuels." data-en="Work with international customers without manual conversions."></p></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xl">🔔</div><h3 class="font-bold text-white text-sm" data-fr="Rappels de rendez-vous" data-en="Appointment reminders"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Réduisez les absences avec des rappels avant et après chaque séance." data-en="Cut no-shows with reminders before and after each session."></p></div>
+    </div>
+  </div>
+
+  <!-- Profils -->
+  <div id="profiles" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xs font-semibold uppercase tracking-wider text-indigo-400" data-fr="Prestataires &amp; Coachs" data-en="Providers &amp; Coaches"></div><h3 class="font-bold text-white" data-fr="Prise de contact, acomptes &amp; séances" data-en="Lead capture, deposits &amp; sessions"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Relancez vos prospects, encaissez l’acompte de réservation et planifiez vos rappels avant et après rendez-vous." data-en="Follow up with leads, collect booking deposits and schedule pre- and post-session reminders."></p></div>
+    <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xs font-semibold uppercase tracking-wider text-emerald-400" data-fr="Freelances &amp; Agences" data-en="Freelancers &amp; Agencies"></div><h3 class="font-bold text-white" data-fr="Devis, acomptes &amp; marge par mission" data-en="Quotes, deposits &amp; project margin"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Suivez l’avancement de chaque projet, les paiements reçus et votre marge nette une fois les charges déduites." data-en="Track each project, payments received and net margin once expenses are deducted."></p></div>
+    <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-2"><div class="text-xs font-semibold uppercase tracking-wider text-indigo-400" data-fr="Grossistes &amp; Revendeurs" data-en="Wholesalers &amp; Resellers"></div><h3 class="font-bold text-white" data-fr="Lots, soldes &amp; rappels de réassort" data-en="Batches, balances &amp; restock alerts"></h3><p class="text-xs text-slate-400 leading-relaxed" data-fr="Pilotez les commandes de lots, les acomptes/soldes, les coûts directs et les relances de réapprovisionnement." data-en="Manage batch orders, deposits/balances, direct costs and restock follow-ups."></p></div>
+  </div>
+
+  <!-- Témoignages -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <figure class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3"><div class="text-amber-300 text-sm">★★★★★</div><blockquote class="text-sm text-slate-200 leading-relaxed" data-fr="« Je relançais à la main et j’oubliais la moitié des clients. Avec DealPulse, mes acomptes arrivent avant même le rendez-vous. »" data-en="“I used to chase by hand and forget half my clients. With DealPulse, deposits arrive before the appointment.”"></blockquote><figcaption class="text-xs text-slate-400">Awa K. — <span data-fr="Coach bien-être, Cotonou" data-en="Wellness coach, Cotonou"></span></figcaption></figure>
+    <figure class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3"><div class="text-amber-300 text-sm">★★★★★</div><blockquote class="text-sm text-slate-200 leading-relaxed" data-fr="« Enfin je vois ma marge réelle par lot. Les relances de réassort m’ont fait gagner des commandes que je laissais filer. »" data-en="“I finally see my real margin per batch. Restock reminders won me orders I used to let slip.”"></blockquote><figcaption class="text-xs text-slate-400">Marc D. — <span data-fr="Grossiste, Lomé" data-en="Wholesaler, Lomé"></span></figcaption></figure>
+  </div>
+
+  <!-- Tarifs -->
+  <div id="pricing" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+    <div class="text-center mb-8 space-y-2"><h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-fr="Des tarifs simples" data-en="Simple pricing"></h2><p class="text-sm text-slate-400" data-fr="Prix en USD, facturation possible en EUR. Sans engagement." data-en="Priced in USD, EUR billing available. No commitment."></p></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3">
+        <div class="text-sm font-bold text-white">Starter</div>
+        <div class="text-2xl font-extrabold text-white tabular-nums">19 $ <span class="text-xs font-normal text-slate-400" data-fr="/ mois" data-en="/ month"></span></div>
+        <p class="text-xs text-slate-400" data-fr="Idéal pour démarrer le suivi prospects, acomptes et relances E-mail &amp; WhatsApp." data-en="Great for starting lead tracking, deposits and Email &amp; WhatsApp follow-ups."></p>
+        <ul class="text-xs text-slate-300 space-y-1.5"><li>✓ <span data-fr="100 dossiers actifs" data-en="100 active deals"></span></li><li>✓ <span data-fr="Fenêtre d’envoi" data-en="Sending window"></span></li><li>✓ <span data-fr="1 utilisateur" data-en="1 user"></span></li></ul>
+      </div>
+      <div class="bg-surfaceElev border border-indigo-500/50 rounded-2xl p-6 space-y-3 relative">
+        <div class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300" data-fr="-5 % au renouvellement depuis Starter" data-en="5% off renewal from Starter"></div>
+        <div class="text-sm font-bold text-white">Pro <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full brand-gradient" data-fr="Populaire" data-en="Popular"></span></div>
+        <div class="text-2xl font-extrabold text-white tabular-nums">49 $ <span class="text-xs font-normal text-slate-400" data-fr="/ mois" data-en="/ month"></span></div>
+        <p class="text-xs text-slate-400" data-fr="Volumes élargis, rappels automatisés complets et pilotage détaillé des marges." data-en="Higher volume, full automated reminders and detailed margin tracking."></p>
+        <ul class="text-xs text-slate-300 space-y-1.5"><li>✓ <span data-fr="1 000 dossiers actifs" data-en="1,000 active deals"></span></li><li>✓ <span data-fr="Marges &amp; coûts directs" data-en="Margins &amp; direct costs"></span></li><li>✓ <span data-fr="3 utilisateurs" data-en="3 users"></span></li></ul>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-6 space-y-3">
+        <div class="text-sm font-bold text-white">Business</div>
+        <div class="text-2xl font-extrabold text-white tabular-nums">99 $ <span class="text-xs font-normal text-slate-400" data-fr="/ mois" data-en="/ month"></span></div>
+        <p class="text-xs text-slate-400" data-fr="Pour les opérations intensives, multi-lots et suivi consolidé de la trésorerie." data-en="Built for high-volume operations, multi-batch orders and cash-flow visibility."></p>
+        <ul class="text-xs text-slate-300 space-y-1.5"><li>✓ <span data-fr="Dossiers illimités" data-en="Unlimited deals"></span></li><li>✓ <span data-fr="Trésorerie consolidée" data-en="Consolidated cash flow"></span></li><li>✓ <span data-fr="10 utilisateurs + support prioritaire" data-en="10 users + priority support"></span></li></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 pb-14 space-y-3">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-center mb-6">FAQ</h2>
+    <details class="bg-surface border border-white/10 rounded-2xl p-4"><summary class="flex justify-between items-center text-sm font-semibold text-white"><span data-fr="Comment fonctionnent les horaires d’envoi ?" data-en="How do sending hours work?"></span><span class="chev text-slate-400">⌄</span></summary><p class="text-xs text-slate-400 mt-3 leading-relaxed" data-fr="Vous définissez une ouverture et une fermeture. Toute relance planifiée en dehors est décalée automatiquement à l’ouverture suivante." data-en="You set an opening and closing time. Any follow-up scheduled outside is automatically shifted to the next opening."></p></details>
+    <details class="bg-surface border border-white/10 rounded-2xl p-4"><summary class="flex justify-between items-center text-sm font-semibold text-white"><span data-fr="Puis-je utiliser WhatsApp et l’e-mail ensemble ?" data-en="Can I use WhatsApp and email together?"></span><span class="chev text-slate-400">⌄</span></summary><p class="text-xs text-slate-400 mt-3 leading-relaxed" data-fr="Oui. Chaque dossier a son canal préféré et vous pouvez basculer de l’un à l’autre à tout moment." data-en="Yes. Each deal has a preferred channel and you can switch between them at any time."></p></details>
+    <details class="bg-surface border border-white/10 rounded-2xl p-4"><summary class="flex justify-between items-center text-sm font-semibold text-white"><span data-fr="Puis-je annuler à tout moment ?" data-en="Can I cancel anytime?"></span><span class="chev text-slate-400">⌄</span></summary><p class="text-xs text-slate-400 mt-3 leading-relaxed" data-fr="Oui, sans engagement ni frais cachés. Vos données restent exportables en CSV." data-en="Yes, no commitment or hidden fees. Your data stays exportable as CSV."></p></details>
+  </div>
+
+  <!-- CTA final + footer -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-12">
+    <div class="brand-gradient rounded-2xl p-8 text-center space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white" data-fr="Prêt à relancer sans y penser ?" data-en="Ready to follow up on autopilot?"></h2>
+      <button onclick="switchView('auth','signup')" class="px-6 py-3 rounded-xl text-sm font-semibold text-indigo-700 bg-white hover:bg-slate-100 cursor-pointer" data-fr="Commencer gratuitement" data-en="Start for free"></button>
+    </div>
+  </div>
+  <footer class="border-t border-white/10 py-6 text-center text-[11px] text-slate-500">© 2026 DealPulse • <span data-fr="Confidentialité" data-en="Privacy"></span> • <span data-fr="Conditions" data-en="Terms"></span> • Contact</footer>
+</section>
+
+<!-- ============ VUE 2 : AUTH ============ -->
+<section id="view-auth" class="hidden min-h-screen bg-obsidian flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-surface border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center"><svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="pg2" x1="0" y1="28" x2="30" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><path d="M3 19H8L11 12L15 25L19 6L23 20L28 9M23 9H28V14" stroke="url(#pg2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h1 class="font-bold text-white text-base">DealPulse</h1><p id="auth-subtitle" class="text-xs text-slate-400"></p></div>
+      </div>
+      <button onclick="switchView('landing')" class="text-xs text-slate-400 hover:text-white cursor-pointer" data-fr="← Accueil" data-en="← Home"></button>
+    </div>
+    <div class="grid grid-cols-2 bg-obsidian p-1 rounded-xl border border-white/10 text-xs font-semibold">
+      <button onclick="setAuthMode('login')" id="btn-mode-login" class="py-2 rounded-lg cursor-pointer" data-fr="Connexion" data-en="Log in"></button>
+      <button onclick="setAuthMode('signup')" id="btn-mode-signup" class="py-2 rounded-lg cursor-pointer" data-fr="Créer un compte" data-en="Sign up"></button>
+    </div>
+    <ul id="auth-perks" class="hidden text-xs text-slate-300 space-y-1.5 bg-obsidian/60 border border-white/10 rounded-xl p-3">
+      <li>✓ <span data-fr="14 jours d’essai, sans carte bancaire" data-en="14-day trial, no credit card"></span></li>
+      <li>✓ <span data-fr="Configuration en moins de 5 minutes" data-en="Setup in under 5 minutes"></span></li>
+      <li>✓ <span data-fr="Relances WhatsApp &amp; E-mail incluses" data-en="WhatsApp &amp; Email follow-ups included"></span></li>
+    </ul>
+    <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+      <div id="field-company" class="hidden space-y-1.5"><label class="block text-xs font-medium text-slate-300" data-fr="Nom de l’entreprise" data-en="Company name"></label><input type="text" placeholder="Studio Horizon" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" /></div>
+      <div class="space-y-1.5"><label class="block text-xs font-medium text-slate-300" data-fr="Adresse e-mail" data-en="Email address"></label><input type="email" required placeholder="vous@entreprise.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" /></div>
+      <div class="space-y-1.5"><label class="block text-xs font-medium text-slate-300" data-fr="Mot de passe" data-en="Password"></label><input type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" /></div>
+      <button type="submit" id="auth-submit-btn" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient hover:opacity-95 transition cursor-pointer"></button>
+    </form>
+    <p class="text-[11px] text-slate-500 text-center" data-fr="🔒 Données chiffrées • Aucun spam, jamais" data-en="🔒 Encrypted data • No spam, ever"></p>
+  </div>
+</section>
+
+<!-- ============ VUE 3 : ESPACE ============ -->
+<section id="view-app" class="hidden min-h-screen bg-obsidian flex flex-col lg:flex-row">
+  <aside class="lg:w-72 bg-surface border-b lg:border-b-0 lg:border-r border-white/10 p-5 flex flex-col justify-between gap-6">
+    <div class="space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="pg3" x1="0" y1="28" x2="30" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><path d="M3 19H8L11 12L15 25L19 6L23 20L28 9M23 9H28V14" stroke="url(#pg3)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><div class="font-bold text-sm text-white leading-none">Deal<span class="brand-gradient-text">Pulse</span></div><div class="text-[11px] text-slate-400 mt-1">Atelier Horizon • USD</div></div>
+        </div>
+        <button onclick="switchView('auth')" class="text-[11px] text-slate-400 hover:text-rose-400 cursor-pointer" data-fr="Déconnexion" data-en="Log out"></button>
+      </div>
+
+      <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between text-[11px]"><span class="text-slate-400 font-medium" data-fr="Fenêtre d’envoi" data-en="Sending window"></span>
+          <span id="window-status-badge" class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold"><span id="window-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span id="window-status-text"></span></span></div>
+        <div class="text-xs font-semibold text-white tabular-nums">08:30 – 19:00</div>
+        <div class="pt-1 border-t border-white/10 flex items-center justify-between gap-2 text-[11px]"><label for="sim-time" class="text-slate-400" data-fr="Heure simulée" data-en="Simulated time"></label><input id="sim-time" type="time" value="10:00" onchange="updateWindowStatus()" class="bg-surface border border-white/10 rounded-lg px-2 py-0.5 text-white tabular-nums" /></div>
+      </div>
+
+      <button onclick="openModal()" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient hover:opacity-95 shadow-lg shadow-indigo-600/20 transition cursor-pointer" data-fr="+ Nouveau dossier" data-en="+ New deal"></button>
+
+      <nav class="space-y-1 text-sm">
+        <div class="px-3 py-2 rounded-xl bg-white/10 text-white font-semibold flex items-center justify-between"><span data-fr="Prospects &amp; Relances" data-en="Leads &amp; Follow-Ups"></span><span id="nav-followup-count" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 tabular-nums">2</span></div>
+        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="RDV &amp; Acomptes" data-en="Bookings &amp; Deposits"></div>
+        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="Caisse &amp; Marges" data-en="Cash &amp; Margins"></div>
+        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="Messagerie (E-mail &amp; WA)" data-en="Messaging (Email &amp; WA)"></div>
+        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="Catalogue &amp; Offres" data-en="Catalog &amp; Offers"></div>
+        <div class="px-3 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 transition" data-fr="Paramètres" data-en="Settings"></div>
+      </nav>
+    </div>
+    <div class="bg-gradient-to-br from-indigo-950/90 to-emerald-950/60 border border-white/10 rounded-xl p-3.5 space-y-2">
+      <div class="text-[11px] font-semibold text-emerald-300" data-fr="Renouvellement dans 4 j." data-en="Renewal in 4 days"></div>
+      <p class="text-xs text-slate-200 leading-snug" data-fr="Passez sur Pro avec -5 % sur le 1er mois." data-en="Upgrade to Pro with 5% off your 1st month."></p>
+      <button class="text-[11px] font-semibold text-white brand-gradient px-3 py-1.5 rounded-lg cursor-pointer" data-fr="Voir l’offre Pro" data-en="See Pro plan"></button>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
+    <!-- Bienvenue -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight"><span id="greet"></span> <span class="brand-gradient-text">Atelier Horizon</span> 👋</h1>
+        <p class="text-xs text-slate-400 mt-1" data-fr="Les relances programmées hors plage (08:30 – 19:00) sont automatiquement ajustées à l’ouverture." data-en="Follow-ups scheduled outside (08:30 – 19:00) automatically shift to opening hours."></p>
+      </div>
+      <button onclick="openModal()" class="sm:hidden w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white brand-gradient cursor-pointer" data-fr="+ Nouveau dossier" data-en="+ New deal"></button>
+    </div>
+
+    <!-- KPI -->
+    <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-surface border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400" data-fr="À relancer" data-en="To follow up"></div><div id="kpi-followups" class="text-2xl font-extrabold text-white mt-1 tabular-nums">2</div><div class="text-[11px] text-slate-500 mt-1" data-fr="aujourd’hui" data-en="today"></div></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400" data-fr="Acomptes en attente" data-en="Pending deposits"></div><div class="text-2xl font-extrabold text-amber-300 mt-1 tabular-nums">450 $</div><div class="text-[11px] text-slate-500 mt-1" data-fr="2 dossiers" data-en="2 deals"></div></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400" data-fr="Encaissé" data-en="Collected"></div><div class="text-2xl font-extrabold text-white mt-1 tabular-nums">1 850 $</div><div class="text-[11px] text-emerald-400 mt-1">▲ 12 % <span class="text-slate-500" data-fr="vs semaine dernière" data-en="vs last week"></span></div></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400" data-fr="Marge nette" data-en="Net margin"></div><div class="text-2xl font-extrabold brand-gradient-text mt-1 tabular-nums">+1 120 $</div><div class="text-[11px] text-slate-500 mt-1" data-fr="60 % de taux de marge" data-en="60% margin rate"></div></div>
+    </div>
+
+    <!-- Démarrage + graphique -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between"><h2 class="font-bold text-white text-sm" data-fr="Premiers pas" data-en="Getting started"></h2><span class="text-xs text-emerald-300 tabular-nums">3/5</span></div>
+        <div class="h-1.5 rounded-full bg-obsidian overflow-hidden"><div class="h-full w-3/5 brand-gradient"></div></div>
+        <ul class="text-xs space-y-2">
+          <li class="text-slate-400 line-through">✓ <span data-fr="Créer votre compte" data-en="Create your account"></span></li>
+          <li class="text-slate-400 line-through">✓ <span data-fr="Définir vos horaires d’envoi" data-en="Set your sending hours"></span></li>
+          <li class="text-slate-400 line-through">✓ <span data-fr="Ajouter un premier dossier" data-en="Add your first deal"></span></li>
+          <li class="text-slate-200">○ <span data-fr="Connecter WhatsApp" data-en="Connect WhatsApp"></span></li>
+          <li class="text-slate-200">○ <span data-fr="Personnaliser un modèle de message" data-en="Customise a message template"></span></li>
+        </ul>
+      </div>
+      <div class="xl:col-span-2 bg-surface border border-white/10 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between"><h2 class="font-bold text-white text-sm" data-fr="Encaissements — 7 derniers jours" data-en="Collections — last 7 days"></h2><span class="text-xs text-slate-400 tabular-nums">1 850 $</span></div>
+        <div class="flex items-end gap-2 h-28">
+          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:35%"></div><span class="text-[10px] text-slate-500" data-fr="Lun" data-en="Mon"></span></div>
+          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:55%"></div><span class="text-[10px] text-slate-500" data-fr="Mar" data-en="Tue"></span></div>
+          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:30%"></div><span class="text-[10px] text-slate-500" data-fr="Mer" data-en="Wed"></span></div>
+          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/60" style="height:75%"></div><span class="text-[10px] text-slate-500" data-fr="Jeu" data-en="Thu"></span></div>
+          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md brand-gradient" style="height:100%"></div><span class="text-[10px] text-slate-500" data-fr="Ven" data-en="Fri"></span></div>
+          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/50" style="height:45%"></div><span class="text-[10px] text-slate-500" data-fr="Sam" data-en="Sat"></span></div>
+          <div class="flex-1 flex flex-col items-center gap-1 justify-end h-full"><div class="bar w-full rounded-t-md bg-indigo-500/30" style="height:15%"></div><span class="text-[10px] text-slate-500" data-fr="Dim" data-en="Sun"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Entonnoir -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+      <div class="bg-surface border border-white/10 rounded-2xl p-3"><div class="text-lg font-extrabold tabular-nums">14</div><div class="text-[11px] text-slate-400" data-fr="Nouveaux prospects" data-en="New leads"></div></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-3"><div class="text-lg font-extrabold tabular-nums">9</div><div class="text-[11px] text-slate-400" data-fr="Relancés" data-en="Followed up"></div></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-3"><div class="text-lg font-extrabold text-amber-300 tabular-nums">5</div><div class="text-[11px] text-slate-400" data-fr="Acompte demandé" data-en="Deposit requested"></div></div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-3"><div class="text-lg font-extrabold text-emerald-300 tabular-nums">3</div><div class="text-[11px] text-slate-400" data-fr="Confirmés" data-en="Confirmed"></div></div>
+    </div>
+
+    <!-- Liste + activité -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div class="xl:col-span-2 space-y-3">
+        <h2 class="font-bold text-white text-sm" data-fr="Relances du jour" data-en="Today’s follow-ups"></h2>
+        <div id="dossier-list" class="space-y-3">
+          <div class="bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1"><div class="flex items-center gap-2"><span class="font-bold text-white text-sm">Claire Moreau</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-medium">WhatsApp</span><span class="text-xs font-semibold text-slate-300 tabular-nums">600 $</span></div>
+              <p class="text-xs text-slate-400" data-fr="Accompagnement 4 semaines • Envoi prévu aujourd’hui à 10:00" data-en="4-week coaching • Scheduled today at 10:00"></p></div>
+            <div class="flex items-center gap-2"><button onclick="markDone(this)" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer" data-fr="Envoyer WhatsApp" data-en="Send WhatsApp"></button><button onclick="markDone(this)" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">Stop</button></div>
+          </div>
+          <div class="bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1"><div class="flex items-center gap-2"><span class="font-bold text-white text-sm">Marc Dossou</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-medium">E-mail</span><span class="text-xs font-semibold text-slate-300 tabular-nums">1 200 $</span></div>
+              <p class="text-xs text-slate-400" data-fr="Lot 25 unités • Décalé à 08:30 (hors horaire nocturne)" data-en="25-unit batch • Shifted to 08:30 (outside night hours)"></p></div>
+            <div class="flex items-center gap-2"><button onclick="markDone(this)" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer" data-fr="Envoyer E-mail" data-en="Send Email"></button><button onclick="markDone(this)" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">Stop</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-3 h-fit">
+        <h2 class="font-bold text-white text-sm" data-fr="Activité récente" data-en="Recent activity"></h2>
+        <ul class="text-xs space-y-3">
+          <li class="flex gap-2"><span class="text-emerald-400">●</span><span class="text-slate-300" data-fr="Acompte de 300 $ reçu — Nadia L." data-en="$300 deposit received — Nadia L."></span></li>
+          <li class="flex gap-2"><span class="text-indigo-400">●</span><span class="text-slate-300" data-fr="E-mail envoyé à Paul A. à 09:12" data-en="Email sent to Paul A. at 09:12"></span></li>
+          <li class="flex gap-2"><span class="text-amber-400">●</span><span class="text-slate-300" data-fr="Relance décalée à 08:30 — Marc D." data-en="Follow-up shifted to 08:30 — Marc D."></span></li>
+          <li class="flex gap-2"><span class="text-emerald-400">●</span><span class="text-slate-300" data-fr="Nouveau rendez-vous confirmé — Sarah B." data-en="New booking confirmed — Sarah B."></span></li>
+        </ul>
+        <div class="text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3" data-fr="💡 Astuce : relancer dans les 24 h double vos chances d’obtenir l’acompte." data-en="💡 Tip: following up within 24h doubles your chance of getting the deposit."></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- Modale -->
+<div id="quick-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-surface border border-white/15 rounded-2xl p-6 space-y-4">
+    <div class="flex items-center justify-between"><h2 class="font-bold text-white text-base" data-fr="Nouveau dossier rapide" data-en="Quick new deal"></h2><button onclick="closeModal()" class="text-slate-400 hover:text-white text-sm cursor-pointer">✕</button></div>
+    <form onsubmit="addDossier(event)" class="space-y-3">
+      <div><label class="block text-xs text-slate-300 mb-1" data-fr="Nom du contact" data-en="Contact name"></label><input id="m-name" type="text" required placeholder="Nadia Laurent" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" /></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="block text-xs text-slate-300 mb-1" data-fr="Canal" data-en="Channel"></label><select id="m-channel" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white"><option value="WhatsApp">WhatsApp</option><option value="E-mail">E-mail</option></select></div>
+        <div><label class="block text-xs text-slate-300 mb-1" data-fr="Montant ($)" data-en="Amount ($)"></label><input id="m-amount" type="number" required value="350" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white" /></div>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold text-white brand-gradient cursor-pointer" data-fr="Ajouter &amp; programmer la relance" data-en="Add &amp; schedule follow-up"></button>
+    </form>
+  </div>
+</div>
+
+<script>
+const SCHEDULE={open:'08:30',close:'19:00'};
+let locale='fr',authMode='login';
+const T={
+  fr:{sub1:'Connectez-vous à votre espace',sub2:'Créez votre compte DealPulse',b1:'Se connecter',b2:'Créer mon compte',on:'Actif',off:'En veille',hello:'Bonjour,',
+      stop:'Stop',wa:'Envoyer WhatsApp',em:'Envoyer E-mail',
+      inW:h=>`Dans la fenêtre horaire • Envoi prévu à ${h}`,sh:h=>`Hors horaires • Décalé automatiquement à ${h}`},
+  en:{sub1:'Sign in to your workspace',sub2:'Create your DealPulse account',b1:'Sign in',b2:'Create account',on:'Active',off:'Standby',hello:'Hello,',
+      stop:'Stop',wa:'Send WhatsApp',em:'Send Email',
+      inW:h=>`Within sending window • Scheduled for ${h}`,sh:h=>`Outside hours • Automatically shifted to ${h}`}
+};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pm=h=>{const[a,b]=h.split(':').map(Number);return(a||0)*60+(b||0)};
+const fm=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function evalSchedule(t){const o=pm(SCHEDULE.open),c=pm(SCHEDULE.close),x=pm(t);const active=x>=o&&x<=c;return{active,shifted:!active,eff:fm(active?x:o)}}
+function updateWindowStatus(){
+  const {active}=evalSchedule(document.getElementById('sim-time').value||'10:00');
+  document.getElementById('window-status-text').textContent=active?T[locale].on:T[locale].off;
+  document.getElementById('window-status-dot').className='w-1.5 h-1.5 rounded-full '+(active?'bg-emerald-400':'bg-amber-400');
+  document.getElementById('window-status-badge').className='inline-flex items-center gap-1.5 font-semibold '+(active?'text-emerald-400':'text-amber-300');
+}
+function setLocale(l){
+  locale=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-fr]').forEach(el=>{const v=el.getAttribute('data-'+l);if(el.hasAttribute('data-html'))el.innerHTML=v;else el.innerHTML=v});
+  const on='px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-600 text-white cursor-pointer',offc='px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-400 hover:text-white cursor-pointer';
+  document.getElementById('lang-fr').className=l==='fr'?on:offc;
+  document.getElementById('lang-en').className=l==='en'?on:offc;
+  document.getElementById('greet').textContent=T[l].hello;
+  refreshAuth();updateWindowStatus();
+}
+function switchView(v,mode){
+  ['landing','auth','app'].forEach(x=>{
+    document.getElementById('view-'+x).classList.toggle('hidden',x!==v);
+    document.getElementById('tab-'+x).className=x===v?'px-3 py-1.5 rounded-lg font-medium bg-white/10 text-white cursor-pointer':'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white cursor-pointer';
+  });
+  if(v==='auth'&&mode)setAuthMode(mode);
+  window.scrollTo(0,0);
+}
+function refreshAuth(){
+  const s=authMode==='signup',d=T[locale];
+  document.getElementById('field-company').classList.toggle('hidden',!s);
+  document.getElementById('auth-perks').classList.toggle('hidden',!s);
+  document.getElementById('auth-subtitle').textContent=s?d.sub2:d.sub1;
+  document.getElementById('auth-submit-btn').textContent=s?d.b2:d.b1;
+  document.getElementById('btn-mode-login').className='py-2 rounded-lg cursor-pointer '+(!s?'bg-surfaceElev text-white':'text-slate-400 hover:text-white');
+  document.getElementById('btn-mode-signup').className='py-2 rounded-lg cursor-pointer '+(s?'bg-surfaceElev text-white':'text-slate-400 hover:text-white');
+}
+function setAuthMode(m){authMode=m;refreshAuth()}
+function handleAuthSubmit(e){e.preventDefault();switchView('app')}
+function openModal(){document.getElementById('quick-modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('quick-modal').classList.add('hidden')}
+function bump(n){const k=document.getElementById('kpi-followups');const v=Math.max(0,Number(k.textContent)+n);k.textContent=v;document.getElementById('nav-followup-count').textContent=v}
+function addDossier(e){
+  e.preventDefault();const d=T[locale];
+  const name=esc(document.getElementById('m-name').value.trim()),ch=document.getElementById('m-channel').value,amt=esc(document.getElementById('m-amount').value);
+  const s=evalSchedule(document.getElementById('sim-time').value||'10:00');
+  const wa=ch==='WhatsApp';
+  const card=document.createElement('div');
+  card.className='bg-surface border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+  card.innerHTML=`<div class="space-y-1"><div class="flex items-center gap-2"><span class="font-bold text-white text-sm">${name}</span><span class="text-[11px] px-2 py-0.5 rounded-full ${wa?'bg-emerald-500/15 text-emerald-300':'bg-indigo-500/20 text-indigo-300'} font-medium">${ch}</span><span class="text-xs font-semibold text-slate-300 tabular-nums">${amt} $</span></div><p class="text-xs ${s.shifted?'text-amber-300':'text-slate-400'}">${s.shifted?d.sh(s.eff):d.inW(s.eff)}</p></div><div class="flex items-center gap-2"><button onclick="markDone(this)" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white brand-gradient cursor-pointer">${wa?d.wa:d.em}</button><button onclick="markDone(this)" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 cursor-pointer">${d.stop}</button></div>`;
+  document.getElementById('dossier-list').prepend(card);
+  bump(1);document.getElementById('m-name').value='';closeModal();
+}
+function markDone(b){const c=b.closest('.rounded-2xl');if(c){c.remove();bump(-1)}}
+setLocale('fr');setAuthMode('login');
+</script>
+</body>
+</html>
